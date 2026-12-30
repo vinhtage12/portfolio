@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Next.js (App Router) + Supabase, run with Docker behind a Cloudflare Tunnel.
 
-First, run the development server:
+## Layout
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+src/components  shared UI
+src/modules     one folder per feature; modules/content holds the Supabase queries
+src/app         routes: they load content and assemble modules
+supabase/       schema (migrations) and first-time content (seed)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## First setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. `cp .env.example .env.local` and fill it in. `pnpm install` needs `NPM_TOKEN` exported.
+2. Create a Supabase project, then run the SQL in `supabase/migrations/` (SQL editor, or `npx supabase link` and `npx supabase db push`).
+3. `pnpm seed` uploads images, icons and the CV and inserts the content. It never overwrites existing data.
+4. `pnpm dev`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Afterwards edit content in Supabase Studio. Changes show within 5 minutes.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+On the VPS, put `SITE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `PORT` and `NPM_TOKEN` in `.env` (no secret key), then:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+set -a; . ./.env; set +a
+docker compose up -d --build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+In the `cloudflared` config on the host, route the hostname to `http://127.0.0.1:${PORT}`.
 
-## Deploy on Vercel
+## Keeping Supabase awake
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Supabase pauses a free project after a week with almost no database activity. A paused project has to be resumed by hand in the dashboard. `GET /api/health` queries the database, and the container health check calls it every 5 minutes, so no cron job is needed while the container runs. To be told when the VPS is down, point an outside monitor at `https://<domain>/api/health`.

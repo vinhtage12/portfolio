@@ -1,27 +1,33 @@
-"use client";
+'use client';
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from 'framer-motion';
 
-export function Reveal({
+export const Reveal = ({
   children,
   delay = 0,
-  className,
+  className
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
-}) {
+}) => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.div
       className={className}
-      initial={prefersReducedMotion ? undefined : { opacity: 0, y: 24 }}
-      whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      // The server renders the hidden state, so the animation must always run;
+      // with reduced motion it just finishes at once.
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { duration: 0.5, delay, ease: 'easeOut' }
+      }
     >
       {children}
     </motion.div>
   );
-}
+};

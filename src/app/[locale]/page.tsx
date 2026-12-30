@@ -1,26 +1,60 @@
-import { Reveal } from "@components/Reveal";
-import { About } from "@components/sections/About";
-import { Contact } from "@components/sections/Contact";
-import { Education } from "@components/sections/Education";
-import { Experience } from "@components/sections/Experience";
-import { Hero } from "@components/sections/Hero";
-import { Skills } from "@components/sections/Skills";
+import { Reveal } from '@components/Reveal';
+import { routing } from '@i18n/routing';
+import { requireEnv } from '@lib/env';
+import { About } from '@modules/about';
+import { Contact } from '@modules/contact';
+import {
+  getEducation,
+  getExperiences,
+  getProfile,
+  getSkillCategories
+} from '@modules/content';
+import { Education } from '@modules/education';
+import { Experience } from '@modules/experience';
+import { Hero } from '@modules/hero';
+import { PersonJsonLd } from '@modules/seo';
+import { Skills } from '@modules/skills';
+import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
 
-export default function HomePage() {
+const HomePage = async ({ params }: PageProps<'/[locale]'>) => {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+  const [profile, experiences, categories, education] = await Promise.all([
+    getProfile(locale),
+    getExperiences(locale),
+    getSkillCategories(locale),
+    getEducation(locale)
+  ]);
+
   return (
     <>
-      <Hero />
+      <PersonJsonLd
+        url={`${requireEnv('SITE_URL')}/${locale}`}
+        profile={profile}
+        experiences={experiences}
+        education={education}
+        categories={categories}
+      />
+      <Hero profile={profile} />
       <Reveal>
-        <About />
+        <About profile={profile} />
       </Reveal>
-      <Experience />
-      <Skills />
+      <Experience intro={profile.roleIntro} experiences={experiences} />
+      <Skills categories={categories} />
       <Reveal>
-        <Education />
+        <Education
+          entries={education}
+          backgroundPath={profile.educationBackgroundPath}
+        />
       </Reveal>
       <Reveal>
-        <Contact />
+        <Contact profile={profile} />
       </Reveal>
     </>
   );
-}
+};
+
+export default HomePage;

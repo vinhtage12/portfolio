@@ -1,37 +1,40 @@
-import { FloatingActions } from "@components/FloatingActions";
-import { Footer } from "@components/Footer";
-import { Header } from "@components/Header";
-import { ParticlesBackground } from "@components/ParticlesBackground";
-import { PersonJsonLd } from "@components/PersonJsonLd";
-import { ThemeProvider } from "@components/ThemeProvider";
-import { site } from "@data/site";
-import { routing } from "@i18n/routing";
-import { avatarUrl } from "@lib/cloudinary";
-import { Analytics } from "@vercel/analytics/next";
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { notFound } from "next/navigation";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
-import "@app/globals.css";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import '@app/globals.css';
 
-const OG_LOCALE: Record<string, string> = { en: "en_US", vi: "vi_VN" };
+import { type Locale, routing } from '@i18n/routing';
+import { requireEnv } from '@lib/env';
+import { storageUrl } from '@lib/supabase';
+import { getProfile } from '@modules/content';
+import {
+  FloatingActions,
+  Footer,
+  Header,
+  ParticlesBackground,
+  THEME_STORAGE_KEY
+} from '@modules/shell';
+import { Geist, Geist_Mono } from 'next/font/google';
+import { notFound } from 'next/navigation';
+import { connection } from 'next/server';
+import { NextIntlClientProvider, hasLocale } from 'next-intl';
+
+import type { Metadata } from 'next';
+
+const OG_LOCALE: Record<Locale, string> = { en: 'en_US', vi: 'vi_VN' };
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+  variable: '--font-geist-sans',
+  subsets: ['latin']
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: '--font-geist-mono',
+  subsets: ['latin']
 });
 
+// Runs before paint so the page never flashes the wrong theme.
 const NO_FLASH_THEME_SCRIPT = `
 (function () {
   try {
-    var stored = window.localStorage.getItem("theme");
+    var stored = window.localStorage.getItem("${THEME_STORAGE_KEY}");
     var theme = stored === "light" || stored === "dark"
       ? stored
       : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -40,76 +43,69 @@ const NO_FLASH_THEME_SCRIPT = `
 })();
 `;
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
+export const generateStaticParams = () => {
+  return routing.locales.map(locale => {
+    return { locale };
+  });
+};
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export const generateMetadata = async ({
+  params
+}: LayoutProps<'/[locale]'>): Promise<Metadata> => {
+  // Content and env are read per request, never at build time.
+  await connection();
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "metadata" });
-
-  const languages = Object.fromEntries(
-    routing.locales.map((l) => [l, `${site.url}/${l}`]),
-  );
-  const ogImage = avatarUrl("f_auto,q_auto,c_fill,g_face,w_1200,h_630");
-
-  return {
-    metadataBase: new URL(site.url),
-    title: t("title"),
-    description: t("description"),
-    keywords: [...site.keywords],
-    authors: [{ name: site.name, url: site.links.linkedin }],
-    creator: site.name,
-    alternates: {
-      canonical: `${site.url}/${locale}`,
-      languages,
-    },
-    openGraph: {
-      type: "profile",
-      firstName: site.name.split(" ")[0],
-      lastName: site.name.split(" ").slice(1).join(" "),
-      title: t("title"),
-      description: t("description"),
-      url: `${site.url}/${locale}`,
-      siteName: site.name,
-      locale: OG_LOCALE[locale] ?? "en_US",
-      alternateLocale: routing.locales
-        .filter((l) => l !== locale)
-        .map((l) => OG_LOCALE[l] ?? l),
-      images: [{ url: ogImage, width: 1200, height: 630, alt: site.name }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
-      images: [ogImage],
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true },
-    },
-    icons: {
-      icon: avatarUrl("f_auto,q_auto,c_fill,g_face,w_64,h_64,r_max"),
-      shortcut: avatarUrl("f_auto,q_auto,c_fill,g_face,w_64,h_64,r_max"),
-      apple: avatarUrl("f_auto,q_auto,c_fill,g_face,w_180,h_180,r_max"),
-    },
-  };
-}
-
-export default async function LocaleLayout({
-  children,
-  params,
-}: LayoutProps<"/[locale]">) {
-  const { locale } = await params;
-
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+
+  const profile = await getProfile(locale);
+  const siteUrl = requireEnv('SITE_URL');
+  const languages = Object.fromEntries(
+    routing.locales.map(l => {
+      return [l, `${siteUrl}/${l}`];
+    })
+  );
+  const ogImage = storageUrl(profile.ogImagePath);
+  const icon = storageUrl(profile.iconPath);
+  const title = profile.metaTitle;
+  const description = profile.metaDescription;
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
+    keywords: profile.keywords,
+    authors: [{ name: profile.name, url: profile.linkedinUrl }],
+    creator: profile.name,
+    alternates: { canonical: `${siteUrl}/${locale}`, languages },
+    openGraph: {
+      type: 'profile',
+      title,
+      description,
+      url: `${siteUrl}/${locale}`,
+      siteName: profile.name,
+      locale: OG_LOCALE[locale],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: profile.name }]
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImage]
+    },
+    robots: { index: true, follow: true },
+    icons: { icon, shortcut: icon, apple: icon }
+  };
+};
+
+const LocaleLayout = async ({ children, params }: LayoutProps<'/[locale]'>) => {
+  await connection();
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+  const profile = await getProfile(locale);
 
   return (
     <html
@@ -118,7 +114,6 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Runs before hydration to avoid a light/dark flash on load */}
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static inline script, no user input */}
         <script dangerouslySetInnerHTML={{ __html: NO_FLASH_THEME_SCRIPT }} />
       </head>
@@ -126,19 +121,24 @@ export default async function LocaleLayout({
         className="flex min-h-screen flex-col antialiased"
         suppressHydrationWarning
       >
-        <PersonJsonLd locale={locale} />
         <NextIntlClientProvider>
-          <ThemeProvider>
-            <ParticlesBackground />
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-            <FloatingActions />
-          </ThemeProvider>
+          <ParticlesBackground />
+          <Header name={profile.name} />
+          <main className="flex-1">{children}</main>
+          <Footer
+            name={profile.name}
+            email={profile.email}
+            linkedinUrl={profile.linkedinUrl}
+          />
+          <FloatingActions
+            email={profile.email}
+            phone={profile.phone}
+            linkedinUrl={profile.linkedinUrl}
+          />
         </NextIntlClientProvider>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );
-}
+};
+
+export default LocaleLayout;
