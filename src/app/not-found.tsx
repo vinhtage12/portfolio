@@ -1,16 +1,16 @@
-export default function RootNotFound() {
+const RootNotFound = () => {
   return (
     <html lang="en">
-      <body style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
+      <body style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>
         <div
           style={{
-            display: "flex",
-            minHeight: "100vh",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "1rem",
-            textAlign: "center",
+            display: 'flex',
+            minHeight: '100vh',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '1rem',
+            textAlign: 'center'
           }}
         >
           <h1>Page not found</h1>
@@ -23,4 +23,6 @@ export default function RootNotFound() {
       </body>
     </html>
   );
-}
+};
+
+export default RootNotFound;

@@ -1,9 +1,14 @@
-import { site } from "@data/site";
-import type { MetadataRoute } from "next";
+import { requireEnv } from '@lib/env';
 
-export default function robots(): MetadataRoute.Robots {
+import type { MetadataRoute } from 'next';
+
+export const dynamic = 'force-dynamic';
+
+const robots = (): MetadataRoute.Robots => {
   return {
-    rules: { userAgent: "*", allow: "/" },
-    sitemap: `${site.url}/sitemap.xml`,
+    rules: { userAgent: '*', allow: '/' },
+    sitemap: `${requireEnv('SITE_URL')}/sitemap.xml`
   };
-}
+};
+
+export default robots;

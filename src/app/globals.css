@@ -1,73 +1,93 @@
 @import "tailwindcss";
 
-/* Class-based dark mode: toggled via `.dark` on <html>, not just OS preference */
+/* Dark mode follows the `.dark` class on <html>, not only the OS setting. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  /* Brand scale — 9 fixed steps, darkest (900) -> lightest (100). Do not add new hues here. */
-  --color-brand-900: #03045e;
-  --color-brand-800: #023e8a;
-  --color-brand-700: #0077b6;
-  --color-brand-600: #0096c7;
-  --color-brand-500: #00b4d8;
-  --color-brand-400: #48cae4;
-  --color-brand-300: #90e0ef;
-  --color-brand-200: #ade8f4;
+/* Palette. Components use the role tokens below, not these. */
+@theme static {
   --color-brand-100: #caf0f8;
+  --color-brand-200: #ade8f4;
+  --color-brand-300: #90e0ef;
+  --color-brand-400: #48cae4;
+  --color-brand-500: #00b4d8;
+  --color-brand-600: #0096c7;
+  --color-brand-700: #0077b6;
+  --color-brand-800: #023e8a;
+  --color-brand-900: #03045e;
+}
 
-  /* Light theme semantic tokens */
+/* Role tokens: light */
+:root {
   --background: #ffffff;
   --foreground: #0a0a0a;
   --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --muted: var(--color-brand-100);
+  --muted-foreground: color-mix(in oklch, var(--foreground) 62%, transparent);
+  --primary: var(--color-brand-700);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-brand-100);
+  --secondary-foreground: var(--color-brand-900);
+  --destructive: #c62828;
+  --destructive-foreground: #ffffff;
   --border: color-mix(in oklch, var(--foreground) 12%, transparent);
-  --muted-foreground: color-mix(in oklch, var(--foreground) 60%, transparent);
-  --accent: var(--color-brand-700);
-  --accent-foreground: #ffffff;
+  --input: color-mix(in oklch, var(--foreground) 18%, transparent);
   --ring: var(--color-brand-600);
+  color-scheme: light;
 }
 
+/* Role tokens: dark */
 .dark {
-  /* Dark theme semantic tokens */
   --background: #05070a;
   --foreground: #f5fafd;
   --card: color-mix(in oklch, var(--color-brand-900) 22%, black);
+  --muted: color-mix(in oklch, var(--color-brand-900) 45%, var(--background));
+  --muted-foreground: color-mix(in oklch, var(--foreground) 62%, transparent);
+  --primary: var(--color-brand-400);
+  --primary-foreground: var(--color-brand-900);
+  --secondary: color-mix(
+    in oklch,
+    var(--color-brand-900) 60%,
+    var(--background)
+  );
+  --secondary-foreground: var(--color-brand-100);
+  --destructive: #ff8a80;
+  --destructive-foreground: #05070a;
   --border: color-mix(in oklch, var(--foreground) 16%, transparent);
-  --muted-foreground: color-mix(in oklch, var(--foreground) 55%, transparent);
-  --accent: var(--color-brand-400);
-  --accent-foreground: var(--color-brand-900);
+  --input: color-mix(in oklch, var(--foreground) 22%, transparent);
   --ring: var(--color-brand-400);
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
-  --color-border: var(--border);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-brand-900: var(--color-brand-900);
-  --color-brand-800: var(--color-brand-800);
-  --color-brand-700: var(--color-brand-700);
-  --color-brand-600: var(--color-brand-600);
-  --color-brand-500: var(--color-brand-500);
-  --color-brand-400: var(--color-brand-400);
-  --color-brand-300: var(--color-brand-300);
-  --color-brand-200: var(--color-brand-200);
-  --color-brand-100: var(--color-brand-100);
-
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-}
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
 
-* {
-  border-color: var(--color-border);
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-foreground);
+    background: var(--color-background);
+  }
 }

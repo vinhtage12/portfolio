@@ -1,0 +1,14 @@
+.git
+.worktree
+.vscode
+.next
+node_modules
+supabase
+scripts
+README.md
+biome.json
+lefthook.yml
+Dockerfile
+docker-compose.yml
+.env*
+!.env.example

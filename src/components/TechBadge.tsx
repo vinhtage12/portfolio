@@ -1,27 +1,34 @@
-import { TechIcon } from "@components/TechIcon";
-import { cn } from "@lib/cn";
+import { storageUrl } from '@lib/supabase';
+import { Blocks } from 'lucide-react';
+import Image from 'next/image';
 
-export function TechBadge({
-  name,
-  title,
-  className,
-}: {
+interface ITechBadgeProps {
   name: string;
+  icon: string | null;
   title?: string;
-  className?: string;
-}) {
+}
+
+export const TechBadge = ({ name, icon, title }: ITechBadgeProps) => {
   return (
     <span
       title={title}
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full bg-brand-100 py-1 pr-3 pl-1 text-xs font-medium text-brand-900 dark:bg-brand-900/40 dark:text-brand-100",
-        className,
-      )}
+      className="inline-flex items-center gap-1.5 rounded-full bg-secondary py-1 pr-3 pl-1 text-xs font-medium text-secondary-foreground"
     >
       <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-black/10">
-        <TechIcon name={name} className="h-3 w-3" />
+        {icon && (
+          <Image
+            src={storageUrl(icon)}
+            alt=""
+            width={12}
+            height={12}
+            unoptimized
+          />
+        )}
+        {!icon && (
+          <Blocks aria-hidden="true" className="h-3 w-3 text-brand-700" />
+        )}
       </span>
       {name}
     </span>
   );
-}
+};

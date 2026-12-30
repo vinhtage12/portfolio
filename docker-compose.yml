@@ -1,0 +1,39 @@
+name: ${PROJECT_NAME:-vt}-portfolio
+
+services:
+  portfolio:
+    image: ${PROJECT_NAME:-vt}/portfolio:${IMAGE_TAG:-production}
+    container_name: ${PROJECT_NAME:-vt}-portfolio
+    restart: unless-stopped
+    build:
+      context: .
+      secrets:
+        - npm_token
+    environment:
+      SITE_URL: ${SITE_URL:?set SITE_URL in .env}
+      SUPABASE_URL: ${SUPABASE_URL:?set SUPABASE_URL in .env}
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?set SUPABASE_PUBLISHABLE_KEY in .env}
+    # Loopback only: cloudflared on the host is the way in.
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    # /api/health queries the database, which also keeps a free Supabase project awake.
+    healthcheck:
+      test: [CMD, wget, -q, --spider, "http://127.0.0.1:3000/api/health"]
+      interval: 5m
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+      start_interval: 5s
+
+secrets:
+  npm_token:
+    environment: NPM_TOKEN

@@ -1,66 +1,66 @@
-import { cn } from "@lib/cn";
+import { cn } from '@lib/cn';
 
-export function Card({
+export const Card = ({
   children,
-  className,
+  className
 }: {
   children: React.ReactNode;
   className?: string;
-}) {
+}) => {
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors sm:p-8",
-        className,
+        'rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors sm:p-8',
+        className
       )}
     >
       {children}
     </div>
   );
-}
+};
 
-export function CardHeader({
+export const CardHeader = ({
   children,
-  className,
+  className
 }: {
   children: React.ReactNode;
   className?: string;
-}) {
-  return <div className={cn("flex flex-col gap-1", className)}>{children}</div>;
-}
+}) => {
+  return <div className={cn('flex flex-col gap-1', className)}>{children}</div>;
+};
 
-export function CardTitle({
+export const CardTitle = ({
   children,
-  className,
+  className
 }: {
   children: React.ReactNode;
   className?: string;
-}) {
+}) => {
   return (
-    <h3 className={cn("text-lg font-semibold text-foreground", className)}>
+    <h3 className={cn('text-lg font-semibold text-foreground', className)}>
       {children}
     </h3>
   );
-}
+};
 
-export function CardDescription({
+export const CardDescription = ({
   children,
-  className,
+  className
 }: {
   children: React.ReactNode;
   className?: string;
-}) {
+}) => {
   return (
-    <p className={cn("text-sm text-muted-foreground", className)}>{children}</p>
+    <p className={cn('text-sm text-muted-foreground', className)}>{children}</p>
   );
-}
+};
 
-export function CardContent({
+export const CardContent = ({
   children,
-  className,
+  className
 }: {
   children: React.ReactNode;
   className?: string;
-}) {
-  return <div className={cn("mt-4", className)}>{children}</div>;
-}
+}) => {
+  return <div className={cn('mt-4', className)}>{children}</div>;
+};
