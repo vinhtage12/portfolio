@@ -1,16 +1,18 @@
 import { cn } from '@lib/cn';
 
+interface ISectionHeadingProps {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  className?: string;
+}
+
 export const SectionHeading = ({
   eyebrow,
   title,
   description,
   className
-}: {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-  className?: string;
-}) => {
+}: ISectionHeadingProps) => {
   return (
     <div className={cn('max-w-2xl', className)}>
       {eyebrow && (

@@ -1,13 +1,13 @@
 import { Reveal } from '@components/Reveal';
 import { TechBadge } from '@components/TechBadge';
-import { storageUrl } from '@lib/supabase';
+import { fileUrl } from '@lib/files';
 import { Card } from '@ui/card';
 import Image from 'next/image';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { MetricStat } from './MetricStat';
 
-import type { IExperience } from '@modules/content';
+import type { IExperience } from './queries';
 
 interface IExperienceItemProps {
   experience: IExperience;
@@ -35,7 +35,7 @@ export const ExperienceItem = async ({
                   className="relative aspect-video overflow-hidden rounded-2xl border border-border"
                 >
                   <Image
-                    src={storageUrl(path)}
+                    src={fileUrl(path)}
                     alt={t('screenshotAlt', {
                       title: experience.title,
                       index: i + 1

@@ -2,15 +2,15 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 
-export const Reveal = ({
-  children,
-  delay = 0,
-  className
-}: {
-  children: React.ReactNode;
+import type { ReactNode } from 'react';
+
+interface IRevealProps {
+  children: ReactNode;
   delay?: number;
   className?: string;
-}) => {
+}
+
+export const Reveal = ({ children, delay = 0, className }: IRevealProps) => {
   const prefersReducedMotion = useReducedMotion();
 
   return (

@@ -1,16 +1,13 @@
 import { Container } from '@components/Container';
 import { SectionHeading } from '@components/SectionHeading';
+import { getProfile } from '@modules/profile/queries';
 import { Badge } from '@ui/badge';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
-import type { IProfile } from '@modules/content';
-
-interface IAboutProps {
-  profile: IProfile;
-}
-
-export const About = async ({ profile }: IAboutProps) => {
+export const About = async () => {
   const t = await getTranslations('about');
+  const locale = await getLocale();
+  const profile = await getProfile(locale);
 
   return (
     <section id="about" className="scroll-mt-20 py-20 sm:py-24">

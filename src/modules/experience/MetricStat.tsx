@@ -1,4 +1,3 @@
-import { MetricIcon } from '@modules/content/types';
 import {
   Clock,
   Database,
@@ -7,6 +6,8 @@ import {
   Users,
   Workflow
 } from 'lucide-react';
+
+import { MetricIcon } from './queries';
 
 const METRIC_ICONS: Record<MetricIcon, typeof Users> = {
   [MetricIcon.Users]: Users,

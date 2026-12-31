@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { MenuIcon } from '@components/icons';
-import { cn } from '@lib/cn';
+import { Button } from '@ui/button';
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@ui/sheet';
 import { useTranslations } from 'next-intl';
 
@@ -15,17 +15,16 @@ export const MobileNav = () => {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="icon"
+          className="md:hidden"
           aria-label={t('toggleMenu')}
-          className={cn(
-            'inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden'
-          )}
         >
           <MenuIcon className="h-5 w-5" />
-        </button>
+        </Button>
       </SheetTrigger>
-      <SheetContent closeLabel={t('toggleMenu')}>
+      <SheetContent title={t('toggleMenu')} closeLabel={t('toggleMenu')}>
         <nav className="flex flex-col gap-4">
           {NAV_SECTIONS.map(id => {
             return (

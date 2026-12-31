@@ -10,7 +10,7 @@ import {
   YAxis
 } from 'recharts';
 
-import type { ISkill } from '@modules/content/types';
+import type { ISkill } from './queries';
 
 interface ISkillsChartProps {
   skills: ISkill[];

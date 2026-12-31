@@ -1,23 +1,24 @@
-import { storageUrl } from '@lib/supabase';
+import { fileUrl } from '@lib/files';
+import { Badge } from '@ui/badge';
 import { Blocks } from 'lucide-react';
 import Image from 'next/image';
 
-interface ITechBadgeProps {
+export interface ITechnology {
   name: string;
   icon: string | null;
+}
+
+interface ITechBadgeProps extends ITechnology {
   title?: string;
 }
 
 export const TechBadge = ({ name, icon, title }: ITechBadgeProps) => {
   return (
-    <span
-      title={title}
-      className="inline-flex items-center gap-1.5 rounded-full bg-secondary py-1 pr-3 pl-1 text-xs font-medium text-secondary-foreground"
-    >
+    <Badge variant="tech" title={title}>
       <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-black/10">
         {icon && (
           <Image
-            src={storageUrl(icon)}
+            src={fileUrl(icon)}
             alt=""
             width={12}
             height={12}
@@ -29,6 +30,6 @@ export const TechBadge = ({ name, icon, title }: ITechBadgeProps) => {
         )}
       </span>
       {name}
-    </span>
+    </Badge>
   );
 };
