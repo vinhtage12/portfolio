@@ -28,7 +28,7 @@ export const CopyEmailButton = ({ email }: ICopyEmailButtonProps) => {
           <Button
             variant="outline"
             size="pill"
-            aria-label={t('copyEmail')}
+            aria-label={`${t('copyEmail')}: ${email}`}
             onClick={async () => {
               await navigator.clipboard.writeText(email);
               setCopied(true);

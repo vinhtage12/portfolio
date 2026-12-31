@@ -20,7 +20,7 @@ export const LocaleSwitcher = () => {
     <Button
       variant="outline"
       size="chip"
-      aria-label={t('switchLanguage')}
+      aria-label={`${locale.toUpperCase()}, ${t('switchLanguage')}`}
       onClick={() => {
         if (nextLocale) {
           router.replace(pathname, { locale: nextLocale });
