@@ -1,5 +1,9 @@
 name: ${PROJECT_NAME:-vt}-portfolio
 
+# Local Supabase (profile "local" only).
+include:
+  - supabase/compose.yml
+
 services:
   portfolio:
     image: ${PROJECT_NAME:-vt}/portfolio:${IMAGE_TAG:-production}

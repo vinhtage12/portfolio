@@ -20,6 +20,20 @@ supabase/       schema (migrations) and first-time content (seed)
 
 Afterwards edit content in Supabase Studio. Changes show within 5 minutes.
 
+## Local Supabase
+
+Instead of a cloud project, run one in Docker (database, REST, Storage, Studio; no Auth, Realtime or Edge Functions). Deploys never start it.
+
+1. In `.env.local` set `SUPABASE_URL=http://localhost:54321`, and copy `x-anon-key` to `SUPABASE_PUBLISHABLE_KEY` and `x-service-key` to `SUPABASE_SECRET_KEY` from `supabase/compose.yml`.
+2. `cp .env.local .env` if you have no `.env`: Compose reads that file.
+3. `pnpm supabase:up`
+4. `npx supabase db push --db-url "postgresql://postgres:postgres@localhost:54322/postgres?sslmode=disable"`
+5. `pnpm seed`, then `pnpm dev`
+
+Studio is at http://localhost:54323. `pnpm supabase:down` stops it and keeps the data; add `-v` to erase it.
+
+To run the app container against it too, set `SUPABASE_URL=http://supabase:8000` in `.env`.
+
 ## Deploy
 
 On the VPS, put `SITE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `PORT` and `NPM_TOKEN` in `.env` (no secret key), then:
