@@ -6,10 +6,12 @@ import type { Locale } from '@i18n/routing';
 export interface IEducation {
   id: string;
   institution: string;
+  /** Localized name; `institution` when empty. */
+  name: string | null;
   degree: string;
   startYear: number;
   endYear: number;
-  logoPath: string | null;
+  note: string | null;
 }
 
 export const getEducation = cache(
@@ -17,8 +19,8 @@ export const getEducation = cache(
     const { data, error } = await createContentClient()
       .from('education')
       .select<string, IEducation>(
-        `id, institution, degree:degree->>${locale}, startYear:start_year,
-        endYear:end_year, logoPath:logo_path`
+        `id, institution, name:name->>${locale}, degree:degree->>${locale},
+        startYear:start_year, endYear:end_year, note`
       )
       .order('sort_order');
     if (error) {

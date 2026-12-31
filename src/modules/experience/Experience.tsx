@@ -1,40 +1,61 @@
 import { Container } from '@components/Container';
+import { ProjectDetail } from '@components/ProjectDetail';
+import { ProjectFeature, ProjectSummary } from '@components/ProjectFeature';
 import { SectionHeading } from '@components/SectionHeading';
-import { getProfile } from '@modules/profile/queries';
+import { formatMonth } from '@lib/date';
+import { SectionId } from '@modules/shell/constants';
+import { Card } from '@ui/card';
+import { Truck } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { ExperienceItem } from './ExperienceItem';
+import { DispatchDemo } from './DispatchDemo';
 import { getExperiences } from './queries';
 
 export const Experience = async () => {
   const t = await getTranslations('experience');
   const locale = await getLocale();
   const experiences = await getExperiences(locale);
-  const { roleIntro } = await getProfile(locale);
+  // The dispatch product comes first, next to a small working version of it.
+  const [flagship, ...others] = experiences;
+  if (!flagship) {
+    return null;
+  }
 
   return (
-    <section
-      id="experience"
-      className="scroll-mt-20 bg-muted/40 py-20 sm:py-24"
-    >
+    <section id={SectionId.Projects} className="py-16 md:py-20 lg:py-26">
       <Container>
         <SectionHeading
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          description={t('description')}
+          icon={<Truck />}
+          title={t('title', { count: experiences.length })}
+          description={t('description', {
+            since: formatMonth(flagship.startedAt)
+          })}
         />
-
-        <p className="mt-6 max-w-3xl text-sm leading-6 text-muted-foreground">
-          {roleIntro}
-        </p>
-
-        <div className="mt-10 flex flex-col gap-6">
-          {experiences.map((experience, index) => {
+        <Card
+          asChild
+          className="grid gap-2 border p-2.5 shadow-sm lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"
+        >
+          <article>
+            <DispatchDemo />
+            <div className="p-4 sm:p-6.5">
+              <ProjectSummary story={flagship}>
+                <div>
+                  <ProjectDetail story={flagship} imageNote={t('imageNote')} />
+                </div>
+              </ProjectSummary>
+            </div>
+          </article>
+        </Card>
+        <div className="mt-18 grid gap-18">
+          {others.map((experience, index) => {
+            const isFlipped = index % 2 === 1;
             return (
-              <ExperienceItem
+              <ProjectFeature
                 key={experience.id}
-                experience={experience}
-                index={index}
+                story={experience}
+                imageNote={t('imageNote')}
+                isFlipped={isFlipped}
+                matClassName={isFlipped ? 'bg-muted dark:bg-card' : 'bg-mint'}
               />
             );
           })}

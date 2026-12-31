@@ -1,11 +1,14 @@
-import { Container } from '@components/Container';
+import { Panel } from '@components/Panel';
 import { fileUrl } from '@lib/files';
 import { getProfile } from '@modules/profile/queries';
+import { SectionId } from '@modules/shell/constants';
 import { Button } from '@ui/button';
-import { ArrowRight } from 'lucide-react';
+import { Notch } from '@ui/notch';
+import { BadgeCheck, CodeXml, Download, MapPin, Send } from 'lucide-react';
+import Image from 'next/image';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { Avatar } from './Avatar';
+import { CareerTimeline } from './CareerTimeline';
 
 export const Hero = async () => {
   const t = await getTranslations('hero');
@@ -13,48 +16,67 @@ export const Hero = async () => {
   const profile = await getProfile(locale);
 
   return (
-    <section className="relative overflow-hidden pt-16">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-muted via-background to-background"
-      />
-
-      <Container className="grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:py-32">
-        <div className="flex flex-col items-start gap-6">
-          <p className="text-base font-medium text-primary">{t('greeting')}</p>
-          <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            {profile.name}
-          </h1>
-          <p className="text-lg font-medium text-muted-foreground sm:text-xl">
+    <Panel tone="stage" className="mt-1">
+      <div className="grid items-center gap-10 py-10 md:grid-cols-[minmax(0,1fr)_250px] md:py-14 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-18 lg:pt-18">
+        <div className="grid justify-items-start gap-5.5">
+          <p className="flex items-center gap-2.5 font-semibold">
+            <CodeXml aria-hidden="true" className="size-5 shrink-0" />
             {profile.role}
           </p>
-          <p className="max-w-xl text-base leading-7 text-muted-foreground">
+          <h1 className="text-balance font-extrabold text-display tracking-tight">
             {profile.tagline}
-          </p>
-
-          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+          </h1>
+          <p className="max-w-[56ch] text-lg">{profile.roleIntro}</p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg">
+              <a href={`#${SectionId.Contact}`}>
+                <Send className="size-4" />
+                {t('sendJd')}
+              </a>
+            </Button>
             {profile.cvPath && (
-              <Button asChild size="lg">
+              <Button asChild variant="stage" size="lg">
                 <a href={fileUrl(profile.cvPath)} download>
-                  {t('ctaPrimary')}
+                  <Download className="size-4" />
+                  {t('downloadCv')}
                 </a>
               </Button>
             )}
-            <Button asChild variant="outline" size="lg">
-              <a href="#contact">
-                {t('ctaSecondary')}
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            </Button>
           </div>
         </div>
 
-        <Avatar
-          src={fileUrl(profile.avatarPath)}
-          alt={t('avatarAlt')}
-          className="mx-auto w-full max-w-sm lg:max-w-none"
-        />
-      </Container>
-    </section>
+        <figure className="relative aspect-square overflow-clip rounded-4xl md:aspect-5/6">
+          <Image
+            src={fileUrl(profile.avatarPath)}
+            alt={t('avatarAlt', { name: profile.name })}
+            fill
+            preload
+            fetchPriority="high"
+            sizes="(min-width: 1024px) 432px, (min-width: 768px) 300px, 95vw"
+            className="object-cover object-top"
+          />
+          <Notch
+            asChild
+            corner="bottomLeft"
+            className="max-w-[90%] pr-5 text-sm text-stage-foreground [--notch-bg:var(--stage)] lg:pt-4 lg:pr-6"
+          >
+            <figcaption className="grid gap-0.5">
+              <strong className="text-lg">{profile.name}</strong>
+              <span className="flex items-center gap-2">
+                <MapPin aria-hidden="true" className="size-4 shrink-0" />
+                {profile.location}
+              </span>
+              {profile.isOpenToWork && (
+                <span className="flex items-center gap-2">
+                  <BadgeCheck aria-hidden="true" className="size-4 shrink-0" />
+                  {t('openToWork')}
+                </span>
+              )}
+            </figcaption>
+          </Notch>
+        </figure>
+      </div>
+      <CareerTimeline />
+    </Panel>
   );
 };

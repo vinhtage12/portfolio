@@ -4,11 +4,6 @@
     "images/og.jpg": "f_jpg,q_auto,c_fill,g_face,w_1200,h_630/porfolio/avatar_fon6o8.jpg",
     "images/icon.png": "f_png,q_auto,c_fill,g_face,w_180,h_180,r_max/porfolio/avatar_fon6o8.jpg",
     "images/education-background.jpg": "f_jpg,q_auto,c_fill,w_1600,h_900/porfolio/hoc-phi-bach-khoa-tphcm-thumb_jsgcah.jpg",
-    "experiences/Screenshot_From_2026-09-05_18-29-10_vaznh8.png": "f_png,q_auto,c_fill,w_960/porfolio/Screenshot_From_2026-09-05_18-29-10_vaznh8.png",
-    "experiences/Screenshot_From_2026-09-05_18-30-15_nhxqzv.png": "f_png,q_auto,c_fill,w_960/porfolio/Screenshot_From_2026-09-05_18-30-15_nhxqzv.png",
-    "experiences/Screenshot_From_2026-09-05_18-25-50_nzayhm.png": "f_png,q_auto,c_fill,w_960/porfolio/Screenshot_From_2026-09-05_18-25-50_nzayhm.png",
-    "experiences/Screenshot_From_2026-09-05_18-26-14_wleda0.png": "f_png,q_auto,c_fill,w_960/porfolio/Screenshot_From_2026-09-05_18-26-14_wleda0.png",
-    "experiences/Screenshot_From_2026-09-05_18-38-58_nap9sz.png": "f_png,q_auto,c_fill,w_960/porfolio/Screenshot_From_2026-09-05_18-38-58_nap9sz.png",
     "images/01_logobachkhoatoi_bajnvd.png": "f_png,q_auto/porfolio/01_logobachkhoatoi_bajnvd.png"
   },
   "profile": {
@@ -21,8 +16,8 @@
       "vi": "Front End Developer (React)"
     },
     "tagline": {
-      "en": "I build fast, scalable, and user-friendly enterprise web applications with React, Next.js, and TypeScript.",
-      "vi": "Tôi xây dựng các ứng dụng web doanh nghiệp nhanh, dễ mở rộng và thân thiện với người dùng bằng React, Next.js và TypeScript."
+      "en": "I build data-heavy logistics apps with React and Next.js",
+      "vi": "Tôi xây ứng dụng logistics nhiều dữ liệu bằng React và Next.js"
     },
     "about_title": {
       "en": "Building reliable software for real businesses",
@@ -49,8 +44,8 @@
       ]
     },
     "role_intro": {
-      "en": "As the sole frontend engineer responsible for developing the company's three core products — serving 200+ internal users — I owned everything from screen architecture design and component development to performance optimization for large-scale data systems.",
-      "vi": "Là Frontend Engineer duy nhất phụ trách phát triển ba sản phẩm lõi của công ty, phục vụ hơn 200 người dùng nội bộ, tôi chịu trách nhiệm từ thiết kế kiến trúc màn hình, xây dựng component, đến tối ưu hiệu năng cho các hệ thống xử lý dữ liệu lớn."
+      "en": "Sole frontend engineer on three core products at Apollogix. I also build both the frontend and backend of Fin4P for an outside client.",
+      "vi": "Frontend Engineer duy nhất của ba sản phẩm lõi tại Apollogix. Tôi cũng xây cả frontend lẫn backend của Fin4P cho một khách hàng bên ngoài."
     },
     "meta_title": {
       "en": "Nguyen Tuan Vinh — Front End Developer",
@@ -73,7 +68,42 @@
     "avatar_path": "images/avatar.jpg",
     "og_image_path": "images/og.jpg",
     "icon_path": "images/icon.png",
-    "education_background_path": "images/education-background.jpg"
+    "education_background_path": "images/education-background.jpg",
+    "is_open_to_work": true,
+    "key_figures": [
+      {
+        "icon": "rows",
+        "value": "15,000+",
+        "label": {
+          "en": "records in one data table",
+          "vi": "bản ghi trong một bảng dữ liệu"
+        }
+      },
+      {
+        "icon": "form",
+        "value": "70+",
+        "label": {
+          "en": "fields in one dynamic form",
+          "vi": "trường trong một form động"
+        }
+      },
+      {
+        "icon": "users",
+        "value": "200+",
+        "label": {
+          "en": "internal users",
+          "vi": "người dùng nội bộ"
+        }
+      },
+      {
+        "icon": "layers",
+        "value": "3",
+        "label": {
+          "en": "core products owned",
+          "vi": "sản phẩm lõi phụ trách"
+        }
+      }
+    ]
   },
   "experiences": [
     {
@@ -89,27 +119,27 @@
       "tech_tags": [
         {
           "name": "React",
-          "icon": "icons/react.svg"
+          "icon": "icons/logo-react.svg"
         },
         {
           "name": "Next.js",
-          "icon": "icons/nextjs.svg"
+          "icon": "icons/logo-next-js.svg"
         },
         {
           "name": "AG Grid",
-          "icon": null
+          "icon": "icons/logo-ag-grid.svg"
         },
         {
           "name": "React Hook Form",
-          "icon": "icons/reacthookform.svg"
+          "icon": "icons/logo-react-hook-form.svg"
         },
         {
           "name": "Yup",
-          "icon": null
+          "icon": "icons/logo-yup.svg"
         },
         {
           "name": "TanStack Query",
-          "icon": "icons/tanstackquery.svg"
+          "icon": "icons/logo-tanstack-query.svg"
         }
       ],
       "metrics": [
@@ -139,8 +169,7 @@
         }
       ],
       "images": [
-        "experiences/Screenshot_From_2026-09-05_18-29-10_vaznh8.png",
-        "experiences/Screenshot_From_2026-09-05_18-30-15_nhxqzv.png"
+        "projects/tms-dispatch.jpg"
       ],
       "title": {
         "en": "Apollogix TMS Container",
@@ -173,7 +202,34 @@
       "result": {
         "en": "Operators can now track and coordinate every trip of the day from a single screen instead of multiple disconnected systems, shortening dispatch decision time.",
         "vi": "Đội vận hành có thể theo dõi và điều phối toàn bộ chuyến vận tải trong ngày trên một màn hình duy nhất thay vì nhiều hệ thống rời rạc, rút ngắn thời gian ra quyết định điều phối."
-      }
+      },
+      "summary": {
+        "en": "A minute-accurate timeline that brings hundreds of daily trips onto one screen.",
+        "vi": "Timeline chính xác đến từng phút, gom hàng trăm chuyến xe mỗi ngày về một màn hình."
+      },
+      "highlights": [
+        {
+          "icon": "clock",
+          "text": {
+            "en": "Timeline accurate to the minute",
+            "vi": "Timeline chính xác đến từng phút"
+          }
+        },
+        {
+          "icon": "rows",
+          "text": {
+            "en": "15,000+ routing records, server-side filters, Excel export",
+            "vi": "15,000+ bản ghi tuyến đường, lọc phía server, xuất Excel"
+          }
+        },
+        {
+          "icon": "form",
+          "text": {
+            "en": "Job forms with 50+ dynamic fields",
+            "vi": "Form nghiệp vụ hơn 50 trường động"
+          }
+        }
+      ]
     },
     {
       "id": "fms",
@@ -188,19 +244,19 @@
       "tech_tags": [
         {
           "name": "React",
-          "icon": "icons/react.svg"
+          "icon": "icons/logo-react.svg"
         },
         {
           "name": "Next.js",
-          "icon": "icons/nextjs.svg"
+          "icon": "icons/logo-next-js.svg"
         },
         {
           "name": "AG Grid",
-          "icon": null
+          "icon": "icons/logo-ag-grid.svg"
         },
         {
           "name": "React Hook Form",
-          "icon": "icons/reacthookform.svg"
+          "icon": "icons/logo-react-hook-form.svg"
         }
       ],
       "metrics": [
@@ -230,8 +286,7 @@
         }
       ],
       "images": [
-        "experiences/Screenshot_From_2026-09-05_18-25-50_nzayhm.png",
-        "experiences/Screenshot_From_2026-09-05_18-26-14_wleda0.png"
+        "projects/fms-booking.jpg"
       ],
       "title": {
         "en": "Apollogix FMS",
@@ -262,7 +317,34 @@
       "result": {
         "en": "Page responsiveness improved noticeably for high-volume data operations, letting operations staff work faster and more accurately on high-volume orders.",
         "vi": "Cải thiện rõ rệt độ phản hồi của trang trong các thao tác xử lý dữ liệu lớn, giúp nhân viên nghiệp vụ thao tác nhanh và chính xác hơn trên các đơn hàng có khối lượng dữ liệu cao."
-      }
+      },
+      "summary": {
+        "en": "Shipment forms with 70+ fields and inline-editable cost tables for 200+ internal users.",
+        "vi": "Form lô hàng hơn 70 trường và bảng chi phí sửa trực tiếp cho hơn 200 người dùng nội bộ."
+      },
+      "highlights": [
+        {
+          "icon": "users",
+          "text": {
+            "en": "200+ internal users",
+            "vi": "Hơn 200 người dùng nội bộ"
+          }
+        },
+        {
+          "icon": "edit",
+          "text": {
+            "en": "Cost tables edited right in the cell",
+            "vi": "Bảng chi phí sửa trực tiếp trong ô"
+          }
+        },
+        {
+          "icon": "form",
+          "text": {
+            "en": "Shipment forms with 70+ fields",
+            "vi": "Form lô hàng hơn 70 trường"
+          }
+        }
+      ]
     },
     {
       "id": "workspace",
@@ -277,15 +359,15 @@
       "tech_tags": [
         {
           "name": "Next.js",
-          "icon": "icons/nextjs.svg"
+          "icon": "icons/logo-next-js.svg"
         },
         {
           "name": "Docker",
-          "icon": "icons/docker.svg"
+          "icon": "icons/logo-docker.svg"
         },
         {
           "name": "GitHub Actions",
-          "icon": "icons/githubactions.svg"
+          "icon": "icons/logo-github-actions.svg"
         }
       ],
       "metrics": [
@@ -307,7 +389,7 @@
         }
       ],
       "images": [
-        "experiences/Screenshot_From_2026-09-05_18-38-58_nap9sz.png"
+        "projects/workspace-sign-in.jpg"
       ],
       "title": {
         "en": "Apollogix Workspace",
@@ -336,7 +418,289 @@
       "result": {
         "en": "The platform runs stably with an automated deployment pipeline, shortening release time and reducing manual deployment errors.",
         "vi": "Nền tảng vận hành ổn định với quy trình triển khai tự động, rút ngắn thời gian phát hành phiên bản mới và giảm thiểu lỗi thao tác thủ công."
+      },
+      "summary": {
+        "en": "A SaaS platform for multiple companies, built from scratch to production with automated releases.",
+        "vi": "Nền tảng SaaS cho nhiều doanh nghiệp, xây từ đầu đến production kèm quy trình phát hành tự động."
+      },
+      "highlights": [
+        {
+          "icon": "building",
+          "text": {
+            "en": "Many companies on one platform",
+            "vi": "Nhiều doanh nghiệp trên một nền tảng"
+          }
+        },
+        {
+          "icon": "key",
+          "text": {
+            "en": "Sign-in per company",
+            "vi": "Đăng nhập riêng theo từng doanh nghiệp"
+          }
+        },
+        {
+          "icon": "rocket",
+          "text": {
+            "en": "Automated releases with Docker and GitHub Actions",
+            "vi": "Phát hành tự động bằng Docker và GitHub Actions"
+          }
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "fin4p",
+      "sort_order": 0,
+      "kind": "client",
+      "status": "in_development",
+      "name": "Fin4P",
+      "subtitle": {
+        "en": "Personal finance learning platform, fullstack",
+        "vi": "Nền tảng học tài chính cá nhân, fullstack"
+      },
+      "summary": {
+        "en": "A cohort-based platform for learning personal finance. I build the learner app, the admin app and the backend.",
+        "vi": "Nền tảng học tài chính cá nhân theo lớp. Tôi xây web học viên, web quản trị và backend."
+      },
+      "started_at": "2026-01-01T00:00:00Z",
+      "ended_at": null,
+      "logo_path": null,
+      "images": [
+        "projects/fin4p-lesson.jpg"
+      ],
+      "highlights": [
+        {
+          "icon": "save",
+          "text": {
+            "en": "Answers save drafts automatically",
+            "vi": "Bài làm tự lưu nháp"
+          }
+        },
+        {
+          "icon": "message",
+          "text": {
+            "en": "Discussion with staff on each lesson",
+            "vi": "Trao đổi với trợ giảng ngay tại bài"
+          }
+        },
+        {
+          "icon": "edit",
+          "text": {
+            "en": "Program and landing page builder",
+            "vi": "Soạn chương trình và landing page"
+          }
+        },
+        {
+          "icon": "receipt",
+          "text": {
+            "en": "Enrollment review with payment proof",
+            "vi": "Duyệt đơn kèm ảnh chuyển khoản"
+          }
+        }
+      ],
+      "tech_tags": [
+        {
+          "name": "React",
+          "icon": "icons/logo-react.svg"
+        },
+        {
+          "name": "TypeScript",
+          "icon": "icons/logo-typescript.svg"
+        },
+        {
+          "name": "TanStack Router",
+          "icon": "icons/logo-tanstack-router.svg"
+        },
+        {
+          "name": "GraphQL",
+          "icon": "icons/logo-graphql.svg"
+        },
+        {
+          "name": "Java Spring Boot",
+          "icon": "icons/logo-java-spring-boot.svg"
+        },
+        {
+          "name": "NestJS",
+          "icon": "icons/logo-nestjs.svg"
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "icons/logo-postgresql.svg"
+        },
+        {
+          "name": "Redis",
+          "icon": "icons/logo-redis.svg"
+        },
+        {
+          "name": "Docker",
+          "icon": "icons/logo-docker.svg"
+        }
+      ],
+      "system_layers": [
+        {
+          "title": {
+            "en": "Web",
+            "vi": "Web"
+          },
+          "nodes": [
+            {
+              "icon": "monitor",
+              "name": {
+                "en": "Learner app",
+                "vi": "Web học viên"
+              },
+              "tech": {
+                "name": "React",
+                "icon": "icons/logo-react.svg"
+              }
+            },
+            {
+              "icon": "dashboard",
+              "name": {
+                "en": "Admin app",
+                "vi": "Web quản trị"
+              },
+              "tech": {
+                "name": "React",
+                "icon": "icons/logo-react.svg"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "API gateway",
+            "vi": "Cổng API"
+          },
+          "nodes": [
+            {
+              "icon": "network",
+              "name": {
+                "en": "One GraphQL API",
+                "vi": "Một GraphQL API"
+              },
+              "tech": {
+                "name": "Apollo Federation",
+                "icon": "icons/logo-apollo-federation.svg"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Backend",
+            "vi": "Backend"
+          },
+          "nodes": [
+            {
+              "icon": "server",
+              "name": {
+                "en": "Classes, submissions, grading",
+                "vi": "Lớp học, bài nộp, chấm điểm"
+              },
+              "tech": {
+                "name": "Java Spring Boot",
+                "icon": "icons/logo-java-spring-boot.svg"
+              }
+            },
+            {
+              "icon": "key",
+              "name": {
+                "en": "Sign-in and users",
+                "vi": "Đăng nhập và người dùng"
+              },
+              "tech": {
+                "name": "NestJS",
+                "icon": "icons/logo-nestjs.svg"
+              }
+            },
+            {
+              "icon": "folder",
+              "name": {
+                "en": "Files",
+                "vi": "File"
+              },
+              "tech": {
+                "name": "NestJS",
+                "icon": "icons/logo-nestjs.svg"
+              }
+            },
+            {
+              "icon": "bell",
+              "name": {
+                "en": "Email and notifications",
+                "vi": "Email và thông báo"
+              },
+              "tech": {
+                "name": "NestJS",
+                "icon": "icons/logo-nestjs.svg"
+              }
+            }
+          ]
+        }
+      ],
+      "problem": {
+        "en": "The pilot course collected homework through 12 separate Google Forms: learners could not save drafts or edit a submission, and teaching staff had no way to reply on the work itself.",
+        "vi": "Đợt học thử nghiệm thu bài qua 12 Google Form rời rạc: học viên không lưu nháp được, không sửa được bài đã nộp, còn trợ giảng không có chỗ phản hồi ngay trên bài."
+      },
+      "solution": {
+        "en": [
+          "Learner app: class registration, day-by-day lessons, answers that save drafts automatically, and a discussion with teaching staff on each lesson.",
+          "Admin app: program and landing page builder, class scheduling, enrollment review with payment proof, and grading.",
+          "Business backend in Java Spring Boot, split into modules by domain, on PostgreSQL and Redis.",
+          "NestJS services for sign-in, users, files, email and notifications, joined with the business backend into one GraphQL API through Apollo Federation."
+        ],
+        "vi": [
+          "Web học viên: đăng ký lớp, học theo ngày, bài làm tự lưu nháp, trao đổi với trợ giảng ngay tại bài.",
+          "Web quản trị: soạn chương trình và landing page, mở lớp, duyệt đơn kèm ảnh chuyển khoản, chấm bài.",
+          "Backend nghiệp vụ bằng Java Spring Boot, chia module theo từng nghiệp vụ, dữ liệu trên PostgreSQL và Redis.",
+          "Các service NestJS cho đăng nhập, người dùng, file, email và thông báo, ghép với backend nghiệp vụ thành một GraphQL API bằng Apollo Federation."
+        ]
+      },
+      "result": {
+        "en": "In development, not launched yet. Registration, lessons, submissions, feedback and grading already live in one system.",
+        "vi": "Đang phát triển, chưa ra mắt. Đăng ký, học, nộp bài, phản hồi và chấm điểm đã nằm trong một hệ thống."
       }
+    },
+    {
+      "id": "beakspoke",
+      "sort_order": 1,
+      "kind": "personal",
+      "status": "in_development",
+      "name": "Beakspoke",
+      "subtitle": null,
+      "summary": {
+        "en": "A set of TypeScript libraries I build myself. Both Fin4P web apps run on it.",
+        "vi": "Bộ thư viện TypeScript tôi tự xây. Web học viên và web quản trị của Fin4P đều chạy trên bộ này."
+      },
+      "started_at": null,
+      "ended_at": null,
+      "logo_path": "icons/beakspoke.svg",
+      "images": [],
+      "highlights": [],
+      "tech_tags": [
+        {
+          "name": "uikit",
+          "icon": "icons/logo-uikit.svg"
+        },
+        {
+          "name": "table",
+          "icon": "icons/logo-table.svg"
+        },
+        {
+          "name": "form",
+          "icon": "icons/logo-form.svg"
+        },
+        {
+          "name": "query",
+          "icon": "icons/logo-query.svg"
+        }
+      ],
+      "system_layers": [],
+      "problem": null,
+      "solution": null,
+      "result": null
     }
   ],
   "skill_categories": [
@@ -349,14 +713,14 @@
         "vi": "Frontend Core"
       },
       "description": {
-        "en": "The primary stack used across every Apollogix product.",
-        "vi": "Nền tảng công nghệ chính được sử dụng xuyên suốt các sản phẩm tại Apollogix."
+        "en": "The main stack across the Apollogix products and Fin4P.",
+        "vi": "Nền tảng chính trong các sản phẩm tại Apollogix và Fin4P."
       },
       "skills": [
         {
           "name": "React",
           "level": 5,
-          "icon": "icons/react.svg",
+          "icon": "icons/logo-react.svg",
           "context": {
             "en": "Core technology across all Apollogix projects and personal projects.",
             "vi": "Công nghệ lõi trong toàn bộ dự án tại Apollogix và dự án cá nhân."
@@ -365,7 +729,7 @@
         {
           "name": "Next.js",
           "level": 4,
-          "icon": "icons/nextjs.svg",
+          "icon": "icons/logo-next-js.svg",
           "context": {
             "en": "Built the Apollogix Workspace platform from scratch to production.",
             "vi": "Xây dựng nền tảng Apollogix Workspace từ đầu đến production."
@@ -374,7 +738,7 @@
         {
           "name": "TypeScript",
           "level": 4,
-          "icon": "icons/typescript.svg",
+          "icon": "icons/logo-typescript.svg",
           "context": {
             "en": "Used throughout to ensure type safety in large-scale systems.",
             "vi": "Sử dụng xuyên suốt để đảm bảo an toàn kiểu dữ liệu trong hệ thống lớn."
@@ -383,17 +747,149 @@
         {
           "name": "AG Grid",
           "level": 5,
-          "icon": null,
+          "icon": "icons/logo-ag-grid.svg",
           "context": {
             "en": "Handled 15,000+ record data tables, custom cell renderers, column spans.",
             "vi": "Xử lý bảng dữ liệu 15.000+ bản ghi, custom cell renderer, column spans."
           }
+        },
+        {
+          "name": "Vite",
+          "icon": "icons/logo-vite.svg"
+        },
+        {
+          "name": "TanStack Router",
+          "icon": "icons/logo-tanstack-router.svg"
+        },
+        {
+          "name": "Zustand",
+          "icon": "icons/logo-zustand.svg"
+        }
+      ]
+    },
+    {
+      "id": "backend-infra",
+      "sort_order": 1,
+      "icon": "server",
+      "title": {
+        "en": "Backend & Infrastructure",
+        "vi": "Backend & Hạ tầng"
+      },
+      "description": {
+        "en": "Used in Fin4P and in personal multi-service projects.",
+        "vi": "Dùng trong Fin4P và các dự án cá nhân theo kiến trúc đa dịch vụ."
+      },
+      "skills": [
+        {
+          "name": "Node.js",
+          "level": 3,
+          "icon": "icons/logo-node-js.svg",
+          "context": {
+            "en": "Built backend services for the Truyen Moi Nhu project.",
+            "vi": "Xây dựng service backend cho dự án Truyện Mới Nhú."
+          }
+        },
+        {
+          "name": "NestJS",
+          "level": 3,
+          "icon": "icons/logo-nestjs.svg",
+          "context": {
+            "en": "Built backend services for the Truyen Moi Nhu project.",
+            "vi": "Xây dựng service backend cho dự án Truyện Mới Nhú."
+          }
+        },
+        {
+          "name": "Java Spring Boot",
+          "level": 3,
+          "icon": "icons/logo-java-spring-boot.svg",
+          "context": {
+            "en": "Developed backend modules in a multi-service architecture.",
+            "vi": "Phát triển module backend trong kiến trúc đa dịch vụ."
+          }
+        },
+        {
+          "name": "PostgreSQL",
+          "level": 3,
+          "icon": "icons/logo-postgresql.svg",
+          "context": {
+            "en": "Relational data modeling and caching design.",
+            "vi": "Thiết kế dữ liệu quan hệ và caching."
+          }
+        },
+        {
+          "name": "MongoDB",
+          "level": 3,
+          "icon": "icons/logo-mongodb.svg",
+          "context": {
+            "en": "Non-relational data modeling and caching design.",
+            "vi": "Thiết kế dữ liệu phi quan hệ và caching."
+          }
+        },
+        {
+          "name": "Redis",
+          "level": 3,
+          "icon": "icons/logo-redis.svg",
+          "context": {
+            "en": "Caching layer design.",
+            "vi": "Thiết kế tầng caching."
+          }
+        },
+        {
+          "name": "Docker",
+          "level": 3,
+          "icon": "icons/logo-docker.svg",
+          "context": {
+            "en": "Packaging, deployment, and reverse-proxy configuration.",
+            "vi": "Đóng gói, triển khai và cấu hình reverse proxy."
+          }
+        },
+        {
+          "name": "Nginx",
+          "level": 3,
+          "icon": "icons/logo-nginx.svg",
+          "context": {
+            "en": "Reverse-proxy configuration for self-hosted services.",
+            "vi": "Cấu hình reverse proxy cho dịch vụ tự triển khai."
+          }
+        },
+        {
+          "name": "GitHub Actions",
+          "level": 3,
+          "icon": "icons/logo-github-actions.svg",
+          "context": {
+            "en": "CI/CD automation for deployment and release.",
+            "vi": "Tự động hóa CI/CD cho triển khai và phát hành."
+          }
+        },
+        {
+          "name": "Apollo Federation",
+          "icon": "icons/logo-apollo-federation.svg"
+        },
+        {
+          "name": "Prisma",
+          "icon": "icons/logo-prisma.svg"
+        },
+        {
+          "name": "Spring Data JPA",
+          "icon": "icons/logo-spring-data-jpa.svg"
+        },
+        {
+          "name": "Flyway",
+          "icon": "icons/logo-flyway.svg"
+        },
+        {
+          "name": "BullMQ",
+          "icon": "icons/logo-bullmq.svg"
+        },
+        {
+          "name": "Supabase",
+          "icon": "icons/logo-supabase.svg"
         }
       ]
     },
     {
       "id": "data-forms",
-      "sort_order": 1,
+      "sort_order": 2,
       "icon": "database",
       "title": {
         "en": "Data & Forms",
@@ -407,7 +903,7 @@
         {
           "name": "React Hook Form",
           "level": 4,
-          "icon": "icons/reacthookform.svg",
+          "icon": "icons/logo-react-hook-form.svg",
           "context": {
             "en": "Built forms with 50–70+ fields and complex validation logic.",
             "vi": "Xây dựng form 50–70+ trường với logic validate phức tạp."
@@ -416,7 +912,7 @@
         {
           "name": "Yup",
           "level": 4,
-          "icon": null,
+          "icon": "icons/logo-yup.svg",
           "context": {
             "en": "Paired with React Hook Form for schema-based validation.",
             "vi": "Kết hợp với React Hook Form để validate theo schema."
@@ -425,7 +921,7 @@
         {
           "name": "TanStack Query",
           "level": 4,
-          "icon": "icons/tanstackquery.svg",
+          "icon": "icons/logo-tanstack-query.svg",
           "context": {
             "en": "Caching, infinite queries, and mutation invalidation for server state.",
             "vi": "Caching, infinite queries, mutation invalidation cho server state."
@@ -434,17 +930,29 @@
         {
           "name": "Axios",
           "level": 4,
-          "icon": "icons/axios.svg",
+          "icon": "icons/logo-axios.svg",
           "context": {
             "en": "REST API integration for logistics business systems.",
             "vi": "Tích hợp API cho các hệ thống nghiệp vụ logistics."
           }
+        },
+        {
+          "name": "GraphQL",
+          "icon": "icons/logo-graphql.svg"
+        },
+        {
+          "name": "GraphQL Code Generator",
+          "icon": "icons/logo-graphql-code-generator.svg"
+        },
+        {
+          "name": "Chart.js",
+          "icon": "icons/logo-chart-js.svg"
         }
       ]
     },
     {
       "id": "ui-styling",
-      "sort_order": 2,
+      "sort_order": 3,
       "icon": "palette",
       "title": {
         "en": "UI & Styling",
@@ -458,7 +966,7 @@
         {
           "name": "Tailwind CSS",
           "level": 4,
-          "icon": "icons/tailwindcss.svg",
+          "icon": "icons/logo-tailwind-css.svg",
           "context": {
             "en": "Built responsive interfaces optimized for mobile and tablet.",
             "vi": "Xây dựng giao diện responsive, tối ưu cho mobile/tablet."
@@ -467,7 +975,7 @@
         {
           "name": "Material UI",
           "level": 4,
-          "icon": "icons/materialui.svg",
+          "icon": "icons/logo-material-ui.svg",
           "context": {
             "en": "Reusable UI components for enterprise systems.",
             "vi": "Component UI tái sử dụng cho hệ thống doanh nghiệp."
@@ -476,7 +984,7 @@
         {
           "name": "Shadcn/UI",
           "level": 4,
-          "icon": "icons/shadcnui.svg",
+          "icon": "icons/logo-shadcn-ui.svg",
           "context": {
             "en": "Reusable UI components for enterprise systems.",
             "vi": "Component UI tái sử dụng cho hệ thống doanh nghiệp."
@@ -485,7 +993,7 @@
         {
           "name": "Radix UI",
           "level": 4,
-          "icon": "icons/radixui.svg",
+          "icon": "icons/logo-radix-ui.svg",
           "context": {
             "en": "Reusable UI components for enterprise systems.",
             "vi": "Component UI tái sử dụng cho hệ thống doanh nghiệp."
@@ -494,104 +1002,47 @@
       ]
     },
     {
-      "id": "backend-infra",
-      "sort_order": 3,
-      "icon": "server",
+      "id": "testing",
+      "sort_order": 4,
+      "icon": "flask",
       "title": {
-        "en": "Backend & Infrastructure",
-        "vi": "Backend & Hạ tầng"
+        "en": "Testing",
+        "vi": "Kiểm thử"
       },
       "description": {
-        "en": "Explored through personal multi-service projects.",
-        "vi": "Được khám phá qua các dự án cá nhân theo kiến trúc đa dịch vụ."
+        "en": "Unit and integration tests for the Fin4P frontend and backend.",
+        "vi": "Unit test và integration test cho cả frontend lẫn backend của Fin4P."
       },
       "skills": [
         {
-          "name": "Node.js",
-          "level": 3,
-          "icon": "icons/nodejs.svg",
-          "context": {
-            "en": "Built backend services for the Truyen Moi Nhu project.",
-            "vi": "Xây dựng service backend cho dự án Truyện Mới Nhú."
-          }
+          "name": "Vitest",
+          "icon": "icons/logo-vitest.svg"
         },
         {
-          "name": "NestJS",
-          "level": 3,
-          "icon": "icons/nestjs.svg",
-          "context": {
-            "en": "Built backend services for the Truyen Moi Nhu project.",
-            "vi": "Xây dựng service backend cho dự án Truyện Mới Nhú."
-          }
+          "name": "Testing Library",
+          "icon": "icons/logo-testing-library.svg"
         },
         {
-          "name": "Java Spring Boot",
-          "level": 3,
-          "icon": "icons/javaspringboot.svg",
-          "context": {
-            "en": "Developed backend modules in a multi-service architecture.",
-            "vi": "Phát triển module backend trong kiến trúc đa dịch vụ."
-          }
+          "name": "MSW",
+          "icon": "icons/logo-msw.svg"
         },
         {
-          "name": "PostgreSQL",
-          "level": 3,
-          "icon": "icons/postgresql.svg",
-          "context": {
-            "en": "Relational data modeling and caching design.",
-            "vi": "Thiết kế dữ liệu quan hệ và caching."
-          }
+          "name": "Jest",
+          "icon": "icons/logo-jest.svg"
         },
         {
-          "name": "MongoDB",
-          "level": 3,
-          "icon": "icons/mongodb.svg",
-          "context": {
-            "en": "Non-relational data modeling and caching design.",
-            "vi": "Thiết kế dữ liệu phi quan hệ và caching."
-          }
+          "name": "JUnit",
+          "icon": "icons/logo-junit.svg"
         },
         {
-          "name": "Redis",
-          "level": 3,
-          "icon": "icons/redis.svg",
-          "context": {
-            "en": "Caching layer design.",
-            "vi": "Thiết kế tầng caching."
-          }
-        },
-        {
-          "name": "Docker",
-          "level": 3,
-          "icon": "icons/docker.svg",
-          "context": {
-            "en": "Packaging, deployment, and reverse-proxy configuration.",
-            "vi": "Đóng gói, triển khai và cấu hình reverse proxy."
-          }
-        },
-        {
-          "name": "Nginx",
-          "level": 3,
-          "icon": "icons/nginx.svg",
-          "context": {
-            "en": "Reverse-proxy configuration for self-hosted services.",
-            "vi": "Cấu hình reverse proxy cho dịch vụ tự triển khai."
-          }
-        },
-        {
-          "name": "GitHub Actions",
-          "level": 3,
-          "icon": "icons/githubactions.svg",
-          "context": {
-            "en": "CI/CD automation for deployment and release.",
-            "vi": "Tự động hóa CI/CD cho triển khai và phát hành."
-          }
+          "name": "Testcontainers",
+          "icon": "icons/logo-testcontainers.svg"
         }
       ]
     },
     {
       "id": "tools-methods",
-      "sort_order": 4,
+      "sort_order": 5,
       "icon": "wrench",
       "title": {
         "en": "Tools & Methods",
@@ -605,7 +1056,7 @@
         {
           "name": "Git",
           "level": 4,
-          "icon": "icons/git.svg",
+          "icon": "icons/logo-git.svg",
           "context": {
             "en": "Source control management and team review workflows.",
             "vi": "Quản lý mã nguồn, quy trình review theo nhóm."
@@ -614,7 +1065,7 @@
         {
           "name": "GitHub",
           "level": 4,
-          "icon": "icons/github.svg",
+          "icon": "icons/logo-github.svg",
           "context": {
             "en": "Source control management and team review workflows.",
             "vi": "Quản lý mã nguồn, quy trình review theo nhóm."
@@ -623,7 +1074,7 @@
         {
           "name": "Agile / Scrum",
           "level": 4,
-          "icon": null,
+          "icon": "icons/logo-agile-scrum.svg",
           "context": {
             "en": "Sprint-based work in an enterprise environment.",
             "vi": "Làm việc theo sprint trong môi trường doanh nghiệp."
@@ -632,7 +1083,7 @@
         {
           "name": "Technical English",
           "level": 4,
-          "icon": null,
+          "icon": "icons/logo-technical-english.svg",
           "context": {
             "en": "TOEIC 785 (08/2022) — reading technical docs & communication.",
             "vi": "TOEIC 785 (08/2022) — đọc hiểu tài liệu & giao tiếp kỹ thuật."
@@ -652,7 +1103,12 @@
       },
       "start_year": 2021,
       "end_year": 2025,
-      "logo_path": "images/01_logobachkhoatoi_bajnvd.png"
+      "logo_path": "images/01_logobachkhoatoi_bajnvd.png",
+      "name": {
+        "en": "Ho Chi Minh City University of Technology (HCMUT)",
+        "vi": "Trường Đại học Bách khoa, ĐHQG TP.HCM"
+      },
+      "note": "TOEIC 785 (08/2022)"
     }
   ]
 }

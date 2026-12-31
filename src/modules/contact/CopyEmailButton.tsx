@@ -2,13 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@ui/button';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger
-} from '@ui/tooltip';
-import { Check, Mail } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const COPIED_MS = 1500;
@@ -18,35 +12,24 @@ interface ICopyEmailButtonProps {
 }
 
 export const CopyEmailButton = ({ email }: ICopyEmailButtonProps) => {
-  const [copied, setCopied] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
   const t = useTranslations('contact');
 
+  const onCopy = async () => {
+    await navigator.clipboard.writeText(email);
+    setIsCopied(true);
+    setTimeout(() => {
+      setIsCopied(false);
+    }, COPIED_MS);
+  };
+
   return (
-    <TooltipProvider>
-      <Tooltip open={copied ? true : undefined}>
-        <TooltipTrigger asChild>
-          <Button
-            variant="outline"
-            size="pill"
-            aria-label={`${t('copyEmail')}: ${email}`}
-            onClick={async () => {
-              await navigator.clipboard.writeText(email);
-              setCopied(true);
-              setTimeout(() => {
-                return setCopied(false);
-              }, COPIED_MS);
-            }}
-          >
-            {copied ? (
-              <Check className="h-4 w-4" />
-            ) : (
-              <Mail className="h-4 w-4" />
-            )}
-            {email}
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>{t('emailCopied')}</TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+    <Button variant="outline" onClick={onCopy}>
+      {isCopied && <Check className="size-4" />}
+      {!isCopied && <Copy className="size-4" />}
+      <span aria-live="polite">
+        {isCopied ? t('emailCopied') : t('copyEmail')}
+      </span>
+    </Button>
   );
 };

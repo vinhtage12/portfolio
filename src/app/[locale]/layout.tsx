@@ -1,15 +1,15 @@
 import '@app/globals.css';
 
+import { Suspense } from 'react';
 import { type Locale, routing } from '@i18n/routing';
 import { requireEnv } from '@lib/env';
 import { fileUrl } from '@lib/files';
 import { getProfile } from '@modules/profile/queries';
-import { THEME_STORAGE_KEY } from '@modules/shell/constants';
-import { FloatingActions } from '@modules/shell/FloatingActions';
+import { MAIN_ID, THEME_STORAGE_KEY } from '@modules/shell/constants';
 import { Footer } from '@modules/shell/Footer';
-import { Header } from '@modules/shell/Header';
-import { ParticlesBackground } from '@modules/shell/ParticlesBackground';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Header, HeaderSkeleton } from '@modules/shell/Header';
+import { SkipLink } from '@modules/shell/SkipLink';
+import { Be_Vietnam_Pro, JetBrains_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
@@ -18,13 +18,14 @@ import type { Metadata } from 'next';
 
 const OG_LOCALE: Record<Locale, string> = { en: 'en_US', vi: 'vi_VN' };
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin']
+const beVietnamPro = Be_Vietnam_Pro({
+  variable: '--font-be-vietnam-pro',
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500', '600', '700', '800']
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const jetBrainsMono = JetBrains_Mono({
+  variable: '--font-jetbrains-mono',
   subsets: ['latin']
 });
 
@@ -107,7 +108,8 @@ const LocaleLayout = async ({ children, params }: LayoutProps<'/[locale]'>) => {
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${beVietnamPro.variable} ${jetBrainsMono.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
@@ -119,11 +121,16 @@ const LocaleLayout = async ({ children, params }: LayoutProps<'/[locale]'>) => {
         suppressHydrationWarning
       >
         <NextIntlClientProvider>
-          <ParticlesBackground />
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <FloatingActions />
+          <SkipLink />
+          <Suspense fallback={<HeaderSkeleton />}>
+            <Header />
+          </Suspense>
+          <main id={MAIN_ID} className="flex-1">
+            {children}
+          </main>
+          <Suspense>
+            <Footer />
+          </Suspense>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -1,66 +1,87 @@
 {
   "nav": {
-    "about": "Giới thiệu",
-    "experience": "Kinh nghiệm",
+    "main": "Điều hướng chính",
+    "projects": "Apollogix",
+    "fin4p": "Fin4P",
     "skills": "Kỹ năng",
-    "education": "Học vấn",
     "contact": "Liên hệ",
-    "toggleMenu": "Đóng/mở menu",
+    "sendJd": "Gửi JD",
+    "menu": "Menu",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "skipToContent": "Đến nội dung chính",
     "toggleTheme": "Đổi giao diện",
-    "switchLanguage": "Đổi ngôn ngữ"
-  },
-  "floatingActions": {
-    "openContact": "Mở liên hệ nhanh",
-    "closeContact": "Đóng liên hệ nhanh",
-    "email": "Gửi email cho tôi",
-    "phone": "Gọi cho tôi",
-    "linkedin": "Kết nối trên LinkedIn",
-    "scrollTop": "Về đầu trang"
+    "switchLanguage": "switch to English"
   },
   "hero": {
-    "greeting": "Xin chào, tôi là",
-    "ctaPrimary": "Tải CV",
-    "ctaSecondary": "Liên hệ với tôi",
-    "avatarAlt": "Chân dung Nguyễn Tuấn Vinh",
-    "scrollHint": "Cuộn để khám phá"
+    "sendJd": "Gửi JD",
+    "downloadCv": "Tải CV",
+    "openToWork": "Sẵn sàng phỏng vấn",
+    "avatarAlt": "Chân dung {name}",
+    "keyFigures": "Con số chính"
   },
-  "about": {
-    "eyebrow": "Về tôi"
+  "career": {
+    "label": "Hành trình của tôi",
+    "now": "nay",
+    "education": "Đại học Bách khoa",
+    "projects": "Apollogix",
+    "projectsBar": "{count} sản phẩm logistics",
+    "fin4pBar": "Fullstack",
+    "next": "Công việc tiếp theo",
+    "nextPeriod": "Đang trống",
+    "nextBar": "Gửi JD"
+  },
+  "project": {
+    "viewDetails": "Xem chi tiết",
+    "close": "Đóng",
+    "screenshotAlt": "Màn hình của {title}",
+    "problem": "Bài toán",
+    "solution": "Giải pháp",
+    "result": "Kết quả"
   },
   "experience": {
-    "eyebrow": "Sự nghiệp",
-    "title": "Kinh nghiệm làm việc",
-    "description": "Nơi tôi đã làm việc và những gì tôi đã xây dựng.",
-    "present": "Hiện tại",
-    "screenshotAlt": "Ảnh chụp màn hình {index} của {title}",
-    "problemLabel": "Bài toán",
-    "solutionLabel": "Giải pháp",
-    "resultLabel": "Kết quả"
+    "title": "{count, plural, =3 {Ba sản phẩm} other {# sản phẩm}} tại Apollogix",
+    "description": "Từ {since} đến nay. Ảnh chụp là sản phẩm thật, dữ liệu đã được che.",
+    "imageNote": "Ảnh thật, dữ liệu đã được che."
+  },
+  "dispatchDemo": {
+    "title": "Chọn một xe để xem khoảng trống",
+    "note": "Demo mô phỏng, dữ liệu giả",
+    "idle": "Trống",
+    "truck1": {
+      "name": "Xe 01",
+      "detail": "Trống 45 phút lúc 13:00, đủ để ghép một chuyến ngắn."
+    },
+    "truck2": {
+      "name": "Xe 02",
+      "detail": "Một chuyến dài, kín lịch đến 16:30."
+    },
+    "truck3": {
+      "name": "Xe 03",
+      "detail": "Trống 3 giờ buổi sáng, nên ưu tiên nhận chuyến mới."
+    }
+  },
+  "fin4p": {
+    "title": "{name}: tôi xây cả frontend lẫn backend",
+    "description": "Dự án cho khách hàng bên ngoài, từ {since} đến nay.",
+    "inDevelopment": "Đang phát triển, chưa ra mắt",
+    "imageNote": "Bản thiết kế, dữ liệu mẫu.",
+    "system": "Các phần của hệ thống Fin4P"
   },
   "skills": {
-    "eyebrow": "Công cụ",
-    "title": "Kỹ năng",
-    "description": "Bức tranh mức độ thành thạo trên toàn bộ công nghệ tôi sử dụng, đánh giá theo thang 1–5 dựa trên độ sâu áp dụng thực tế.",
-    "proficiencyLabel": "Mức độ thành thạo"
-  },
-  "education": {
-    "eyebrow": "Học vấn",
-    "title": "Học vấn"
+    "title": "Kỹ năng và học vấn"
   },
   "contact": {
-    "eyebrow": "Liên hệ",
-    "title": "Cùng hợp tác nhé",
-    "description": "Tôi luôn sẵn sàng đón nhận cơ hội mới và các dự án thú vị. Đừng ngần ngại liên hệ với tôi.",
-    "emailLabel": "Email",
-    "phoneLabel": "Điện thoại",
-    "locationLabel": "Địa điểm",
-    "copyEmail": "Sao chép địa chỉ email",
-    "emailCopied": "Đã sao chép!",
-    "ctaPrimary": "Gửi lời chào"
-  },
-  "footer": {
-    "rights": "Đã đăng ký bản quyền.",
-    "builtWith": "Được xây dựng với Next.js, Tailwind CSS & Radix UI"
+    "titleOpen": "Lịch của tôi còn một chỗ trống",
+    "title": "Liên hệ với tôi",
+    "description": "Gửi JD cho tôi qua email, tôi sẽ trả lời qua chính địa chỉ đó.",
+    "mailSubject": "JD cho Nguyễn Tuấn Vinh",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "location": "Nơi ở",
+    "sendJd": "Gửi JD qua email",
+    "copyEmail": "Sao chép email",
+    "emailCopied": "Đã sao chép"
   },
   "notFound": {
     "title": "Không tìm thấy trang",

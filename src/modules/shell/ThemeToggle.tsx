@@ -17,13 +17,13 @@ export const ThemeToggle = () => {
 
   return (
     <Button
-      variant="outline"
+      variant="ghost"
       size="icon"
       onClick={toggleTheme}
       aria-label={t('toggleTheme')}
     >
-      <Sun className="hidden h-4.5 w-4.5 dark:block" />
-      <Moon className="h-4.5 w-4.5 dark:hidden" />
+      <Sun className="hidden size-4.5 dark:block" />
+      <Moon className="size-4.5 dark:hidden" />
     </Button>
   );
 };

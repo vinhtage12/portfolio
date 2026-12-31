@@ -1,79 +1,89 @@
 import { Container } from '@components/Container';
-import { Reveal } from '@components/Reveal';
 import { SectionHeading } from '@components/SectionHeading';
-import { TechBadge } from '@components/TechBadge';
-import { Card } from '@ui/card';
-import { Code2, Database, Palette, Server, Wrench } from 'lucide-react';
+import { TechList } from '@components/Tech';
+import { SectionId } from '@modules/shell/constants';
+import {
+  CodeXml,
+  Database,
+  FlaskConical,
+  Layers,
+  Palette,
+  Server,
+  Wrench
+} from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { CategoryIcon, getSkillCategories } from './queries';
-import { SkillsChart } from './SkillsChart';
+import { SkillCell } from './SkillCell';
 
-const CATEGORY_ICONS: Record<CategoryIcon, typeof Code2> = {
-  [CategoryIcon.Code]: Code2,
-  [CategoryIcon.Database]: Database,
-  [CategoryIcon.Palette]: Palette,
-  [CategoryIcon.Server]: Server,
-  [CategoryIcon.Wrench]: Wrench
+import type { LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+
+interface ICategoryLook {
+  Icon: LucideIcon;
+  className: string;
+}
+
+const PLAIN_CELL =
+  'sm:col-span-6 lg:col-span-4 [--cell:var(--muted)] dark:[--cell:var(--card)]';
+
+const CATEGORY_LOOKS: Record<CategoryIcon, ICategoryLook> = {
+  [CategoryIcon.Code]: {
+    Icon: CodeXml,
+    className:
+      'text-(--cell-foreground) lg:col-span-5 [--cell-foreground:var(--stage-foreground)] [--cell:var(--stage)]'
+  },
+  [CategoryIcon.Server]: {
+    Icon: Server,
+    className: 'lg:col-span-7 [--cell:var(--mint)]'
+  },
+  [CategoryIcon.Palette]: {
+    Icon: Palette,
+    className: 'sm:col-span-6 lg:col-span-4 [--cell:var(--sun)]'
+  },
+  [CategoryIcon.Database]: { Icon: Database, className: PLAIN_CELL },
+  [CategoryIcon.Flask]: { Icon: FlaskConical, className: PLAIN_CELL },
+  [CategoryIcon.Wrench]: { Icon: Wrench, className: PLAIN_CELL }
 };
 
-export const Skills = async () => {
+interface ISkillsProps {
+  /** More cells for the end of the grid. */
+  children: ReactNode;
+}
+
+export const Skills = async ({ children }: ISkillsProps) => {
   const t = await getTranslations('skills');
-  const locale = await getLocale();
-  const categories = await getSkillCategories(locale);
+  const categories = await getSkillCategories(await getLocale());
 
   return (
-    <section id="skills" className="scroll-mt-20 py-20 sm:py-24">
+    <section id={SectionId.Skills} className="py-16 md:py-20 lg:py-26">
       <Container>
-        <SectionHeading
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          description={t('description')}
-        />
-
-        <div className="mt-10 flex flex-col gap-6">
-          {categories.map((category, index) => {
-            const Icon = CATEGORY_ICONS[category.icon];
-
+        <SectionHeading icon={<Layers />} title={t('title')} />
+        <div className="grid grid-cols-12 gap-4">
+          {categories.map(({ id, icon, title, description, skills }) => {
+            const { Icon, className } = CATEGORY_LOOKS[icon];
+            const isCore = icon === CategoryIcon.Code;
             return (
-              <Reveal key={category.id} delay={index * 0.06}>
-                <Card>
-                  <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-                    <div className="flex flex-col gap-4">
-                      <div className="flex items-start gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-primary">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <div>
-                          <h3 className="text-lg font-semibold text-foreground">
-                            {category.title}
-                          </h3>
-                          <p className="text-sm text-muted-foreground">
-                            {category.description}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap gap-2">
-                        {category.skills.map(skill => {
-                          return (
-                            <TechBadge
-                              key={skill.name}
-                              name={skill.name}
-                              icon={skill.icon}
-                              title={skill.context[locale]}
-                            />
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <SkillsChart skills={category.skills} />
-                  </div>
-                </Card>
-              </Reveal>
+              <SkillCell
+                key={id}
+                icon={<Icon aria-hidden="true" />}
+                className={className}
+              >
+                <h3 className="pr-14 font-bold text-xl tracking-tight">
+                  {title}
+                </h3>
+                <p>{description}</p>
+                <div className="mt-auto">
+                  <TechList
+                    technologies={skills}
+                    tone="page"
+                    size={isCore ? 'lg' : 'md'}
+                  />
+                </div>
+              </SkillCell>
             );
           })}
+          {children}
         </div>
       </Container>
     </section>
