@@ -1,8 +1,8 @@
 import { Container } from '@components/Container';
-import { ArrowRightIcon } from '@components/icons';
 import { fileUrl } from '@lib/files';
 import { getProfile } from '@modules/profile/queries';
 import { Button } from '@ui/button';
+import { ArrowRight } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { Avatar } from './Avatar';
@@ -43,7 +43,7 @@ export const Hero = async () => {
             <Button asChild variant="outline" size="lg">
               <a href="#contact">
                 {t('ctaSecondary')}
-                <ArrowRightIcon className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" />
               </a>
             </Button>
           </div>

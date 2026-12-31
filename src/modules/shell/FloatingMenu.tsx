@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { LinkedinIcon, MailIcon, PhoneIcon } from '@components/icons';
+import { LinkedinIcon } from '@components/icons';
 import { Button } from '@ui/button';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, MessageCircle, X } from 'lucide-react';
+import { ArrowUp, Mail, MessageCircle, Phone, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const SCROLL_TOP_OFFSET = 480;
@@ -61,12 +61,12 @@ export const FloatingMenu = ({
                 href={`tel:${phone.replace(/\s/g, '')}`}
                 aria-label={t('phone')}
               >
-                <PhoneIcon className="h-4.5 w-4.5" />
+                <Phone className="h-4.5 w-4.5" />
               </a>
             </Button>
             <Button asChild variant="surface" size="floating">
               <a href={`mailto:${email}`} aria-label={t('email')}>
-                <MailIcon className="h-4.5 w-4.5" />
+                <Mail className="h-4.5 w-4.5" />
               </a>
             </Button>
           </motion.div>

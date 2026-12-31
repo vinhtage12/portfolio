@@ -1,0 +1,125 @@
+# Self-hosted Supabase for local development, included by ../docker-compose.yml.
+# Every service is in the "local" profile, so deploys never start it.
+# The keys and password below are public on purpose: ports are loopback only.
+
+x-jwt-secret: &jwt-secret local-only-jwt-secret-never-use-on-a-server
+x-anon-key: &anon-key eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1sb2NhbCIsInJvbGUiOiJhbm9uIiwiZXhwIjoyMjAwMDAwMDAwfQ.ZsBpmmWLqbFfU4g3rmbn9kVr4z0RLsxRexOcfaQ6GjA
+x-service-key: &service-key eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1sb2NhbCIsInJvbGUiOiJzZXJ2aWNlX3JvbGUiLCJleHAiOjIyMDAwMDAwMDB9.ii4N87FG_v43JQQCD0SqViXGeZ5xckJD6PX5LY0Wf48
+x-db-password: &db-password postgres
+
+services:
+  # API gateway, and the one name to start: `docker compose --profile local up -d supabase`
+  supabase:
+    profiles: [local]
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:54321:8000"
+    volumes:
+      - ./local/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      rest:
+        condition: service_started
+      storage:
+        condition: service_healthy
+      studio:
+        condition: service_started
+
+  db:
+    profiles: [local]
+    image: supabase/postgres:17.6.1.136
+    restart: unless-stopped
+    command: [postgres, -c, config_file=/etc/postgresql/postgresql.conf, -c, log_min_messages=fatal]
+    ports:
+      - "127.0.0.1:54322:5432"
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+      POSTGRES_PASSWORD: *db-password
+      PGPASSWORD: *db-password
+    volumes:
+      - ./local/roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql:ro
+      - supabase-db:/var/lib/postgresql/data
+      - supabase-db-config:/etc/postgresql-custom
+    healthcheck:
+      test: [CMD, pg_isready, -U, postgres, -h, localhost]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  rest:
+    profiles: [local]
+    image: postgrest/postgrest:v14.18
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGRST_DB_URI: postgres://authenticator:postgres@db:5432/postgres
+      PGRST_DB_SCHEMAS: public,storage
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: *jwt-secret
+
+  storage:
+    profiles: [local]
+    image: supabase/storage-api:v1.112.8
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ANON_KEY: *anon-key
+      SERVICE_KEY: *service-key
+      AUTH_JWT_SECRET: *jwt-secret
+      DATABASE_URL: postgres://supabase_storage_admin:postgres@db:5432/postgres
+      STORAGE_PUBLIC_URL: http://localhost:54321
+      STORAGE_BACKEND: file
+      FILE_STORAGE_BACKEND_PATH: /var/lib/storage
+      GLOBAL_S3_BUCKET: local
+      TENANT_ID: local
+      REGION: local
+      FILE_SIZE_LIMIT: 52428800
+      ENABLE_IMAGE_TRANSFORMATION: "false"
+    volumes:
+      - supabase-storage:/var/lib/storage
+    healthcheck:
+      test: [CMD, wget, -q, --spider, "http://127.0.0.1:5000/status"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  meta:
+    profiles: [local]
+    image: supabase/postgres-meta:v1.1.1
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PG_META_PORT: 8080
+      PG_META_DB_HOST: db
+      PG_META_DB_PASSWORD: *db-password
+
+  studio:
+    profiles: [local]
+    image: supabase/studio:2026.12.21-sha-0ceff90
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:54323:3000"
+    depends_on:
+      - meta
+    environment:
+      HOSTNAME: 0.0.0.0
+      STUDIO_PG_META_URL: http://meta:8080
+      POSTGRES_PASSWORD: *db-password
+      SUPABASE_URL: http://supabase:8000
+      SUPABASE_PUBLIC_URL: http://localhost:54321
+      SUPABASE_ANON_KEY: *anon-key
+      SUPABASE_SERVICE_KEY: *service-key
+      AUTH_JWT_SECRET: *jwt-secret
+      ENABLED_FEATURES_LOGS_ALL: "false"
+
+volumes:
+  supabase-db:
+  supabase-db-config:
+  supabase-storage:

@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { MenuIcon } from '@components/icons';
 import { Button } from '@ui/button';
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@ui/sheet';
+import { Menu } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { NAV_SECTIONS } from './constants';
@@ -21,7 +21,7 @@ export const MobileNav = () => {
           className="md:hidden"
           aria-label={t('toggleMenu')}
         >
-          <MenuIcon className="h-5 w-5" />
+          <Menu className="h-5 w-5" />
         </Button>
       </SheetTrigger>
       <SheetContent title={t('toggleMenu')} closeLabel={t('toggleMenu')}>

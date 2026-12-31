@@ -1,9 +1,9 @@
 'use client';
 
-import { GlobeIcon } from '@components/icons';
 import { usePathname, useRouter } from '@i18n/navigation';
 import { routing } from '@i18n/routing';
 import { Button } from '@ui/button';
+import { Globe } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 export const LocaleSwitcher = () => {
@@ -27,7 +27,7 @@ export const LocaleSwitcher = () => {
         }
       }}
     >
-      <GlobeIcon className="h-4 w-4" />
+      <Globe className="h-4 w-4" />
       {locale.toUpperCase()}
     </Button>
   );

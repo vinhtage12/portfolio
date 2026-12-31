@@ -1,6 +1,7 @@
 import { Container } from '@components/Container';
-import { LinkedinIcon, MailIcon } from '@components/icons';
+import { LinkedinIcon } from '@components/icons';
 import { getProfile } from '@modules/profile/queries';
+import { Mail } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 export const Footer = async () => {
@@ -21,7 +22,7 @@ export const Footer = async () => {
             aria-label={email}
             className="text-muted-foreground transition-colors hover:text-primary"
           >
-            <MailIcon className="h-5 w-5" />
+            <Mail className="h-5 w-5" />
           </a>
           <a
             href={linkedinUrl}
