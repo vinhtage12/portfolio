@@ -19,7 +19,8 @@ export const Avatar = ({ src, alt, className }: IAvatarProps) => {
         src={src}
         alt={alt}
         fill
-        priority
+        preload
+        fetchPriority="high"
         sizes="(min-width: 1024px) 480px, (min-width: 640px) 384px, 320px"
         className="object-cover"
       />
