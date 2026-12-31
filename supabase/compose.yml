@@ -24,6 +24,8 @@ services:
         condition: service_healthy
       studio:
         condition: service_started
+      functions:
+        condition: service_started
 
   db:
     profiles: [local]
@@ -87,6 +89,26 @@ services:
       timeout: 5s
       retries: 10
       start_period: 10s
+
+  # Runs the one Edge Function there is. Without RESEND_API_KEY the inquiry is saved
+  # and the email is skipped, with an error in the log.
+  functions:
+    profiles: [local]
+    image: supabase/edge-runtime:v1.85.0
+    restart: unless-stopped
+    command: [start, --main-service, /functions/submit-inquiry]
+    depends_on:
+      rest:
+        condition: service_started
+    environment:
+      SUPABASE_URL: http://supabase:8000
+      SUPABASE_SECRET_KEYS: '{"default":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1sb2NhbCIsInJvbGUiOiJzZXJ2aWNlX3JvbGUiLCJleHAiOjIyMDAwMDAwMDB9.ii4N87FG_v43JQQCD0SqViXGeZ5xckJD6PX5LY0Wf48"}'
+      # Cloudflare's public test key: every token passes.
+      TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    volumes:
+      - ./functions:/functions:ro
 
   meta:
     profiles: [local]

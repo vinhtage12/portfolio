@@ -74,14 +74,50 @@
   "contact": {
     "titleOpen": "There is one open slot on my timeline",
     "title": "Get in touch",
-    "description": "Email me your JD and I will reply to the same address.",
-    "mailSubject": "JD for Nguyen Tuan Vinh",
-    "email": "Email",
-    "phone": "Phone",
-    "location": "Based in",
-    "sendJd": "Send a JD by email",
+    "description": "Send me a JD with this form.",
     "copyEmail": "Copy email",
-    "emailCopied": "Copied"
+    "emailCopied": "Copied",
+    "stepForm": "You fill in the form and attach a JD if you have one",
+    "stepInbox": "It goes straight to my inbox",
+    "stepReply": "I reply to the address you leave"
+  },
+  "jdForm": {
+    "label": "Send a JD",
+    "note": "Fields marked * are required.",
+    "fields": {
+      "senderName": "Your name",
+      "companyName": "Company",
+      "email": "Email",
+      "roleTitle": "Role",
+      "workMode": "Work mode",
+      "compensation": "Compensation",
+      "file": "JD file",
+      "message": "Message"
+    },
+    "workModes": {
+      "none": "Not sure yet",
+      "on_site": "On-site",
+      "hybrid": "Hybrid",
+      "remote": "Remote"
+    },
+    "filePrompt": "Choose a file or drop it here",
+    "fileHint": "PDF or DOCX, up to 5 MB",
+    "removeFile": "Remove file",
+    "fix": "Please fix before sending",
+    "required": "This field is required",
+    "tooLong": "This is too long",
+    "invalidEmail": "Not a valid email, for example: name@company.com",
+    "invalidOption": "Choose an option from the list",
+    "fileType": "The file must be a PDF or DOCX",
+    "fileTooLarge": "The file is larger than 5 MB",
+    "notVerified": "Could not verify that you are human yet. Wait a few seconds and send again, or copy my email below.",
+    "failed": "The JD was not sent. Try again, or copy my email below.",
+    "privacy": "Your details are only used to discuss this role.",
+    "send": "Send JD",
+    "sending": "Sending",
+    "sent": "JD sent",
+    "reply": "I will reply to {email}",
+    "again": "Send another JD"
   },
   "notFound": {
     "title": "Page not found",

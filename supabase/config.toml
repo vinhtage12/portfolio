@@ -1,0 +1,5 @@
+project_id = "portfolio"
+
+# Publishable keys are not JWTs. The function checks a Turnstile token instead.
+[functions.submit-inquiry]
+verify_jwt = false

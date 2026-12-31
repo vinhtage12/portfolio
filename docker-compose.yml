@@ -17,6 +17,7 @@ services:
       SITE_URL: ${SITE_URL:?set SITE_URL in .env}
       SUPABASE_URL: ${SUPABASE_URL:?set SUPABASE_URL in .env}
       SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?set SUPABASE_PUBLISHABLE_KEY in .env}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:?set TURNSTILE_SITE_KEY in .env}
     # Loopback only: cloudflared on the host is the way in.
     ports:
       - "127.0.0.1:${PORT:-3000}:3000"

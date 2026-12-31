@@ -1,22 +1,27 @@
 import { GithubIcon, LinkedinIcon } from '@components/icons';
 import { Panel } from '@components/Panel';
+import { requireEnv } from '@lib/env';
 import { getProfile } from '@modules/profile/queries';
 import { SectionId } from '@modules/shell/constants';
 import { Button } from '@ui/button';
 import { Card } from '@ui/card';
 import { IconTile } from '@ui/icon-tile';
 import { Notch } from '@ui/notch';
-import { Mail, MapPin, Phone, Send } from 'lucide-react';
+import { FileText, Mail, Reply } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { CopyEmailButton } from './CopyEmailButton';
+import { JdForm } from './JdForm';
 
-import type { ReactNode } from 'react';
+const STEPS = [
+  { id: 'stepForm', icon: <FileText /> },
+  { id: 'stepInbox', icon: <Mail /> },
+  { id: 'stepReply', icon: <Reply /> }
+] as const;
 
 export const Contact = async () => {
   const t = await getTranslations('contact');
   const profile = await getProfile(await getLocale());
-  const subject = encodeURIComponent(t('mailSubject'));
 
   return (
     <Panel
@@ -24,31 +29,27 @@ export const Contact = async () => {
       id={SectionId.Contact}
       className="pt-12 pb-44 sm:pb-28 lg:pt-22"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-18">
+      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-18">
         <div className="grid gap-5.5">
           <h2 className="text-balance font-extrabold text-heading leading-tight tracking-tight lg:text-5xl">
             {profile.isOpenToWork ? t('titleOpen') : t('title')}
           </h2>
           <p className="text-lg">{t('description')}</p>
+          <ol className="grid gap-3">
+            {STEPS.map(({ id, icon }) => {
+              return (
+                <li key={id} className="flex items-center gap-3.5">
+                  <IconTile tone="outline" size="md">
+                    {icon}
+                  </IconTile>
+                  {t(id)}
+                </li>
+              );
+            })}
+          </ol>
         </div>
-        <Card className="grid gap-5 p-5.5 shadow-raised [--ring:var(--primary)] sm:p-8">
-          <dl className="grid gap-4">
-            <ContactRow icon={<Mail />} label={t('email')}>
-              {profile.email}
-            </ContactRow>
-            <ContactRow icon={<Phone />} label={t('phone')}>
-              {profile.phone}
-            </ContactRow>
-            <ContactRow icon={<MapPin />} label={t('location')}>
-              {profile.location}
-            </ContactRow>
-          </dl>
-          <Button asChild size="lg">
-            <a href={`mailto:${profile.email}?subject=${subject}`}>
-              <Send className="size-4" />
-              {t('sendJd')}
-            </a>
-          </Button>
+        <Card className="p-5.5 shadow-raised [--ring:var(--primary)] sm:p-8">
+          <JdForm turnstileSiteKey={requireEnv('TURNSTILE_SITE_KEY')} />
         </Card>
       </div>
       <Notch
@@ -72,23 +73,5 @@ export const Contact = async () => {
         )}
       </Notch>
     </Panel>
-  );
-};
-
-interface IContactRowProps {
-  icon: ReactNode;
-  label: string;
-  children: ReactNode;
-}
-
-const ContactRow = ({ icon, label, children }: IContactRowProps) => {
-  return (
-    <div className="flex items-center gap-3.5">
-      <IconTile size="md">{icon}</IconTile>
-      <div className="min-w-0">
-        <dt className="text-muted-foreground text-sm">{label}</dt>
-        <dd className="wrap-anywhere font-semibold">{children}</dd>
-      </div>
-    </div>
   );
 };
