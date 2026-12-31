@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-interface Particle {
+interface IParticle {
   x: number;
   y: number;
   vx: number;
@@ -17,7 +17,7 @@ const createParticles = (
   width: number,
   height: number,
   count: number
-): Particle[] => {
+): IParticle[] => {
   return Array.from({ length: count }, () => {
     return {
       x: Math.random() * width,

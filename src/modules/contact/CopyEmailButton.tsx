@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { CheckIcon, MailIcon } from '@components/icons';
-import { cn } from '@lib/cn';
+import { Button } from '@ui/button';
 import {
   Tooltip,
   TooltipContent,
@@ -25,8 +25,9 @@ export const CopyEmailButton = ({ email }: ICopyEmailButtonProps) => {
     <TooltipProvider>
       <Tooltip open={copied ? true : undefined}>
         <TooltipTrigger asChild>
-          <button
-            type="button"
+          <Button
+            variant="outline"
+            size="pill"
             aria-label={t('copyEmail')}
             onClick={async () => {
               await navigator.clipboard.writeText(email);
@@ -35,9 +36,6 @@ export const CopyEmailButton = ({ email }: ICopyEmailButtonProps) => {
                 return setCopied(false);
               }, COPIED_MS);
             }}
-            className={cn(
-              'inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-            )}
           >
             {copied ? (
               <CheckIcon className="h-4 w-4" />
@@ -45,7 +43,7 @@ export const CopyEmailButton = ({ email }: ICopyEmailButtonProps) => {
               <MailIcon className="h-4 w-4" />
             )}
             {email}
-          </button>
+          </Button>
         </TooltipTrigger>
         <TooltipContent>{t('emailCopied')}</TooltipContent>
       </Tooltip>

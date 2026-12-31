@@ -1,18 +1,17 @@
 import { Container } from '@components/Container';
 import { Link } from '@i18n/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getProfile } from '@modules/profile/queries';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { NAV_SECTIONS } from './constants';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { MobileNav } from './MobileNav';
 import { ThemeToggle } from './ThemeToggle';
 
-interface IHeaderProps {
-  name: string;
-}
-
-export const Header = async ({ name }: IHeaderProps) => {
+export const Header = async () => {
   const t = await getTranslations('nav');
+  const locale = await getLocale();
+  const profile = await getProfile(locale);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
@@ -21,7 +20,7 @@ export const Header = async ({ name }: IHeaderProps) => {
           href="/"
           className="text-base font-semibold tracking-tight text-foreground"
         >
-          {name}
+          {profile.name}
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">

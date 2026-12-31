@@ -3,10 +3,10 @@
 import { GlobeIcon } from '@components/icons';
 import { usePathname, useRouter } from '@i18n/navigation';
 import { routing } from '@i18n/routing';
-import { cn } from '@lib/cn';
+import { Button } from '@ui/button';
 import { useLocale, useTranslations } from 'next-intl';
 
-export const LocaleSwitcher = ({ className }: { className?: string }) => {
+export const LocaleSwitcher = () => {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -17,21 +17,18 @@ export const LocaleSwitcher = ({ className }: { className?: string }) => {
   });
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="outline"
+      size="chip"
       aria-label={t('switchLanguage')}
       onClick={() => {
         if (nextLocale) {
           router.replace(pathname, { locale: nextLocale });
         }
       }}
-      className={cn(
-        'inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        className
-      )}
     >
       <GlobeIcon className="h-4 w-4" />
       {locale.toUpperCase()}
-    </button>
+    </Button>
   );
 };

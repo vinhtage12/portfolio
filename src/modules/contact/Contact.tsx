@@ -1,19 +1,17 @@
 import { Container } from '@components/Container';
 import { MapPinIcon, PhoneIcon } from '@components/icons';
 import { SectionHeading } from '@components/SectionHeading';
+import { getProfile } from '@modules/profile/queries';
+import { Badge } from '@ui/badge';
 import { Button } from '@ui/button';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { CopyEmailButton } from './CopyEmailButton';
 
-import type { IProfile } from '@modules/content';
-
-interface IContactProps {
-  profile: IProfile;
-}
-
-export const Contact = async ({ profile }: IContactProps) => {
+export const Contact = async () => {
   const t = await getTranslations('contact');
+  const locale = await getLocale();
+  const profile = await getProfile(locale);
 
   return (
     <section id="contact" className="scroll-mt-20 py-20 sm:py-24">
@@ -28,15 +26,15 @@ export const Contact = async ({ profile }: IContactProps) => {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <CopyEmailButton email={profile.email} />
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground">
+          <Badge variant="outline">
             <PhoneIcon className="h-4 w-4" />
             {profile.phone}
-          </span>
+          </Badge>
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground">
+          <Badge variant="outline">
             <MapPinIcon className="h-4 w-4" />
             {profile.location}
-          </span>
+          </Badge>
         </div>
 
         <Button asChild size="lg">

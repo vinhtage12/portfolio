@@ -1,46 +1,52 @@
+'use client';
+
 import { cn } from '@lib/cn';
-import { Slot } from 'radix-ui';
+import { Primitive } from '@radix-ui/react-primitive';
+import { cva } from 'class-variance-authority';
 
-import type { ButtonHTMLAttributes } from 'react';
+import type { VariantProps } from 'class-variance-authority';
+import type { ComponentProps } from 'react';
 
-const variantClasses = {
-  primary:
-    'bg-primary text-primary-foreground hover:opacity-90 focus-visible:ring-ring',
-  secondary:
-    'bg-transparent text-foreground border border-border hover:bg-muted focus-visible:ring-ring',
-  ghost:
-    'bg-transparent text-foreground hover:bg-muted focus-visible:ring-ring',
-  link: 'bg-transparent text-primary underline-offset-4 hover:underline p-0 h-auto'
-} as const;
+export const buttonVariants = cva(
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
+  {
+    variants: {
+      variant: {
+        primary: 'bg-primary text-primary-foreground hover:opacity-90',
+        outline: 'border border-border text-foreground hover:bg-muted',
+        ghost: 'text-foreground hover:bg-muted',
+        surface: 'bg-card text-foreground ring-1 ring-border hover:bg-muted'
+      },
+      size: {
+        chip: 'h-9 gap-1.5 px-3 text-sm',
+        pill: 'px-4 py-2 text-sm',
+        md: 'h-11 px-6 text-sm',
+        lg: 'h-12 px-8 text-base',
+        icon: 'h-9 w-9',
+        floating: 'h-11 w-11 shadow-lg'
+      }
+    },
+    defaultVariants: { variant: 'primary', size: 'md' }
+  }
+);
 
-const sizeClasses = {
-  sm: 'h-9 px-4 text-sm',
-  md: 'h-11 px-6 text-sm',
-  lg: 'h-12 px-8 text-base'
-} as const;
-
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: keyof typeof variantClasses;
-  size?: keyof typeof sizeClasses;
-  asChild?: boolean;
-}
+interface IButtonProps
+  extends ComponentProps<typeof Primitive.button>,
+    VariantProps<typeof buttonVariants> {}
 
 export const Button = ({
-  variant = 'primary',
-  size = 'md',
-  asChild,
+  variant,
+  size,
   className,
+  asChild,
+  type,
   ...props
-}: ButtonProps) => {
-  const Comp = asChild ? Slot.Root : 'button';
+}: IButtonProps) => {
   return (
-    <Comp
-      className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
-        variantClasses[variant],
-        variant !== 'link' ? sizeClasses[size] : undefined,
-        className
-      )}
+    <Primitive.button
+      asChild={asChild}
+      type={asChild ? type : (type ?? 'button')}
+      className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     />
   );

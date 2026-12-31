@@ -12,3 +12,6 @@ declare module 'next-intl' {
     Locale: Locale;
   }
 }
+
+/** A content value in every language, as stored in jsonb. */
+export type Localized = Record<Locale, string>;

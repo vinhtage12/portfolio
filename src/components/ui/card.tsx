@@ -1,66 +1,45 @@
+'use client';
+
 import { cn } from '@lib/cn';
+import { Primitive } from '@radix-ui/react-primitive';
+
+import type { ComponentProps } from 'react';
 
 export const Card = ({
-  children,
-  className
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
+  className,
+  ...props
+}: ComponentProps<typeof Primitive.div>) => {
   return (
-    <div
+    <Primitive.div
       className={cn(
         'rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors sm:p-8',
         className
       )}
-    >
-      {children}
-    </div>
+      {...props}
+    />
   );
 };
 
-export const CardHeader = ({
-  children,
-  className
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return <div className={cn('flex flex-col gap-1', className)}>{children}</div>;
-};
-
 export const CardTitle = ({
-  children,
-  className
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
+  className,
+  ...props
+}: ComponentProps<typeof Primitive.h3>) => {
   return (
-    <h3 className={cn('text-lg font-semibold text-foreground', className)}>
-      {children}
-    </h3>
+    <Primitive.h3
+      className={cn('text-lg font-semibold text-foreground', className)}
+      {...props}
+    />
   );
 };
 
 export const CardDescription = ({
-  children,
-  className
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
+  className,
+  ...props
+}: ComponentProps<typeof Primitive.p>) => {
   return (
-    <p className={cn('text-sm text-muted-foreground', className)}>{children}</p>
+    <Primitive.p
+      className={cn('text-sm text-muted-foreground', className)}
+      {...props}
+    />
   );
-};
-
-export const CardContent = ({
-  children,
-  className
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return <div className={cn('mt-4', className)}>{children}</div>;
 };

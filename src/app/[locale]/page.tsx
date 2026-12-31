@@ -1,58 +1,28 @@
 import { Reveal } from '@components/Reveal';
-import { routing } from '@i18n/routing';
-import { requireEnv } from '@lib/env';
-import { About } from '@modules/about';
-import { Contact } from '@modules/contact';
-import {
-  getEducation,
-  getExperiences,
-  getProfile,
-  getSkillCategories
-} from '@modules/content';
-import { Education } from '@modules/education';
-import { Experience } from '@modules/experience';
-import { Hero } from '@modules/hero';
-import { PersonJsonLd } from '@modules/seo';
-import { Skills } from '@modules/skills';
-import { notFound } from 'next/navigation';
-import { hasLocale } from 'next-intl';
+import { About } from '@modules/about/About';
+import { Contact } from '@modules/contact/Contact';
+import { Education } from '@modules/education/Education';
+import { Experience } from '@modules/experience/Experience';
+import { Hero } from '@modules/hero/Hero';
+import { PersonJsonLd } from '@modules/seo/PersonJsonLd';
+import { Skills } from '@modules/skills/Skills';
 
-const HomePage = async ({ params }: PageProps<'/[locale]'>) => {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
-  const [profile, experiences, categories, education] = await Promise.all([
-    getProfile(locale),
-    getExperiences(locale),
-    getSkillCategories(locale),
-    getEducation(locale)
-  ]);
-
+const HomePage = () => {
   return (
     <>
-      <PersonJsonLd
-        url={`${requireEnv('SITE_URL')}/${locale}`}
-        profile={profile}
-        experiences={experiences}
-        education={education}
-        categories={categories}
-      />
-      <Hero profile={profile} />
+      <Hero />
       <Reveal>
-        <About profile={profile} />
+        <About />
       </Reveal>
-      <Experience intro={profile.roleIntro} experiences={experiences} />
-      <Skills categories={categories} />
+      <Experience />
+      <Skills />
       <Reveal>
-        <Education
-          entries={education}
-          backgroundPath={profile.educationBackgroundPath}
-        />
+        <Education />
       </Reveal>
       <Reveal>
-        <Contact profile={profile} />
+        <Contact />
       </Reveal>
+      <PersonJsonLd />
     </>
   );
 };

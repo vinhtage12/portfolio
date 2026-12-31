@@ -7,13 +7,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactCompiler: true,
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '*.supabase.co',
-        pathname: '/storage/v1/object/public/**'
-      }
-    ]
+    // Images come from /files (same origin), so no remote patterns are needed.
+    minimumCacheTTL: 86_400
   }
 };
 

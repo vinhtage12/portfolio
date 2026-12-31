@@ -1,15 +1,11 @@
 import { Container } from '@components/Container';
 import { LinkedinIcon, MailIcon } from '@components/icons';
-import { getTranslations } from 'next-intl/server';
+import { getProfile } from '@modules/profile/queries';
+import { getLocale, getTranslations } from 'next-intl/server';
 
-interface IFooterProps {
-  name: string;
-  email: string;
-  linkedinUrl: string;
-}
-
-export const Footer = async ({ name, email, linkedinUrl }: IFooterProps) => {
+export const Footer = async () => {
   const t = await getTranslations('footer');
+  const { name, email, linkedinUrl } = await getProfile(await getLocale());
   const year = new Date().getFullYear();
 
   return (

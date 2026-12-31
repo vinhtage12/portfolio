@@ -1,19 +1,16 @@
 import { Container } from '@components/Container';
 import { ArrowRightIcon } from '@components/icons';
-import { storageUrl } from '@lib/supabase';
+import { fileUrl } from '@lib/files';
+import { getProfile } from '@modules/profile/queries';
 import { Button } from '@ui/button';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { Avatar } from './Avatar';
 
-import type { IProfile } from '@modules/content';
-
-interface IHeroProps {
-  profile: IProfile;
-}
-
-export const Hero = async ({ profile }: IHeroProps) => {
+export const Hero = async () => {
   const t = await getTranslations('hero');
+  const locale = await getLocale();
+  const profile = await getProfile(locale);
 
   return (
     <section className="relative overflow-hidden pt-16">
@@ -38,12 +35,12 @@ export const Hero = async ({ profile }: IHeroProps) => {
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             {profile.cvPath && (
               <Button asChild size="lg">
-                <a href={`${storageUrl(profile.cvPath)}?download`}>
+                <a href={fileUrl(profile.cvPath)} download>
                   {t('ctaPrimary')}
                 </a>
               </Button>
             )}
-            <Button asChild variant="secondary" size="lg">
+            <Button asChild variant="outline" size="lg">
               <a href="#contact">
                 {t('ctaSecondary')}
                 <ArrowRightIcon className="h-4 w-4" />
@@ -53,7 +50,7 @@ export const Hero = async ({ profile }: IHeroProps) => {
         </div>
 
         <Avatar
-          src={storageUrl(profile.avatarPath)}
+          src={fileUrl(profile.avatarPath)}
           alt={t('avatarAlt')}
           className="mx-auto w-full max-w-sm lg:max-w-none"
         />

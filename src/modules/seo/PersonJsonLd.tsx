@@ -1,34 +1,27 @@
-import { storageUrl } from '@lib/supabase';
+import { requireEnv } from '@lib/env';
+import { fileUrl } from '@lib/files';
+import { getEducation } from '@modules/education/queries';
+import { getExperiences } from '@modules/experience/queries';
+import { getProfile } from '@modules/profile/queries';
+import { getSkillCategories } from '@modules/skills/queries';
+import { getLocale } from 'next-intl/server';
 
-import type {
-  IEducation,
-  IExperience,
-  IProfile,
-  ISkillCategory
-} from '@modules/content';
+export const PersonJsonLd = async () => {
+  const locale = await getLocale();
+  const siteUrl = requireEnv('SITE_URL');
+  // Rendered after the sections, so these reuse their cached calls.
+  const profile = await getProfile(locale);
+  const experiences = await getExperiences(locale);
+  const education = await getEducation(locale);
+  const categories = await getSkillCategories(locale);
 
-interface IPersonJsonLdProps {
-  url: string;
-  profile: IProfile;
-  experiences: IExperience[];
-  education: IEducation[];
-  categories: ISkillCategory[];
-}
-
-export const PersonJsonLd = ({
-  url,
-  profile,
-  experiences,
-  education,
-  categories
-}: IPersonJsonLdProps) => {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: profile.name,
     jobTitle: profile.role,
-    url,
-    image: storageUrl(profile.avatarPath),
+    url: `${siteUrl}/${locale}`,
+    image: `${siteUrl}${fileUrl(profile.avatarPath)}`,
     email: `mailto:${profile.email}`,
     telephone: profile.phone,
     address: profile.location,

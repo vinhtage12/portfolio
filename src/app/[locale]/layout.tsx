@@ -2,15 +2,13 @@ import '@app/globals.css';
 
 import { type Locale, routing } from '@i18n/routing';
 import { requireEnv } from '@lib/env';
-import { storageUrl } from '@lib/supabase';
-import { getProfile } from '@modules/content';
-import {
-  FloatingActions,
-  Footer,
-  Header,
-  ParticlesBackground,
-  THEME_STORAGE_KEY
-} from '@modules/shell';
+import { fileUrl } from '@lib/files';
+import { getProfile } from '@modules/profile/queries';
+import { THEME_STORAGE_KEY } from '@modules/shell/constants';
+import { FloatingActions } from '@modules/shell/FloatingActions';
+import { Footer } from '@modules/shell/Footer';
+import { Header } from '@modules/shell/Header';
+import { ParticlesBackground } from '@modules/shell/ParticlesBackground';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
@@ -66,8 +64,8 @@ export const generateMetadata = async ({
       return [l, `${siteUrl}/${l}`];
     })
   );
-  const ogImage = storageUrl(profile.ogImagePath);
-  const icon = storageUrl(profile.iconPath);
+  const ogImage = fileUrl(profile.ogImagePath);
+  const icon = fileUrl(profile.iconPath);
   const title = profile.metaTitle;
   const description = profile.metaDescription;
 
@@ -105,7 +103,6 @@ const LocaleLayout = async ({ children, params }: LayoutProps<'/[locale]'>) => {
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
-  const profile = await getProfile(locale);
 
   return (
     <html
@@ -123,18 +120,10 @@ const LocaleLayout = async ({ children, params }: LayoutProps<'/[locale]'>) => {
       >
         <NextIntlClientProvider>
           <ParticlesBackground />
-          <Header name={profile.name} />
+          <Header />
           <main className="flex-1">{children}</main>
-          <Footer
-            name={profile.name}
-            email={profile.email}
-            linkedinUrl={profile.linkedinUrl}
-          />
-          <FloatingActions
-            email={profile.email}
-            phone={profile.phone}
-            linkedinUrl={profile.linkedinUrl}
-          />
+          <Footer />
+          <FloatingActions />
         </NextIntlClientProvider>
       </body>
     </html>

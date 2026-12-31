@@ -2,11 +2,11 @@ import { Container } from '@components/Container';
 import { Reveal } from '@components/Reveal';
 import { SectionHeading } from '@components/SectionHeading';
 import { TechBadge } from '@components/TechBadge';
-import { CategoryIcon, type ISkillCategory } from '@modules/content';
 import { Card } from '@ui/card';
 import { Code2, Database, Palette, Server, Wrench } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
+import { CategoryIcon, getSkillCategories } from './queries';
 import { SkillsChart } from './SkillsChart';
 
 const CATEGORY_ICONS: Record<CategoryIcon, typeof Code2> = {
@@ -17,13 +17,10 @@ const CATEGORY_ICONS: Record<CategoryIcon, typeof Code2> = {
   [CategoryIcon.Wrench]: Wrench
 };
 
-interface ISkillsProps {
-  categories: ISkillCategory[];
-}
-
-export const Skills = async ({ categories }: ISkillsProps) => {
+export const Skills = async () => {
   const t = await getTranslations('skills');
   const locale = await getLocale();
+  const categories = await getSkillCategories(locale);
 
   return (
     <section id="skills" className="scroll-mt-20 py-20 sm:py-24">
