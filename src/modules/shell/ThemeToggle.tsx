@@ -1,7 +1,7 @@
 'use client';
 
-import { MoonIcon, SunIcon } from '@components/icons';
 import { Button } from '@ui/button';
+import { Moon, Sun } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { THEME_STORAGE_KEY } from './constants';
@@ -22,8 +22,8 @@ export const ThemeToggle = () => {
       onClick={toggleTheme}
       aria-label={t('toggleTheme')}
     >
-      <SunIcon className="hidden h-4.5 w-4.5 dark:block" />
-      <MoonIcon className="h-4.5 w-4.5 dark:hidden" />
+      <Sun className="hidden h-4.5 w-4.5 dark:block" />
+      <Moon className="h-4.5 w-4.5 dark:hidden" />
     </Button>
   );
 };

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckIcon, MailIcon } from '@components/icons';
 import { Button } from '@ui/button';
 import {
   Tooltip,
@@ -9,6 +8,7 @@ import {
   TooltipProvider,
   TooltipTrigger
 } from '@ui/tooltip';
+import { Check, Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const COPIED_MS = 1500;
@@ -38,9 +38,9 @@ export const CopyEmailButton = ({ email }: ICopyEmailButtonProps) => {
             }}
           >
             {copied ? (
-              <CheckIcon className="h-4 w-4" />
+              <Check className="h-4 w-4" />
             ) : (
-              <MailIcon className="h-4 w-4" />
+              <Mail className="h-4 w-4" />
             )}
             {email}
           </Button>

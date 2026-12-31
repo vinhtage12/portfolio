@@ -1,8 +1,8 @@
 'use client';
 
-import { CloseIcon } from '@components/icons';
 import { cn } from '@lib/cn';
 import { Button } from '@ui/button';
+import { X } from 'lucide-react';
 import { Dialog as RadixDialog } from 'radix-ui';
 
 import type { ReactNode } from 'react';
@@ -41,7 +41,7 @@ export const SheetContent = ({
             aria-label={closeLabel}
             className="ml-auto"
           >
-            <CloseIcon className="h-5 w-5" />
+            <X className="h-5 w-5" />
           </Button>
         </RadixDialog.Close>
         {children}

@@ -1,9 +1,9 @@
 import { Container } from '@components/Container';
-import { MapPinIcon, PhoneIcon } from '@components/icons';
 import { SectionHeading } from '@components/SectionHeading';
 import { getProfile } from '@modules/profile/queries';
 import { Badge } from '@ui/badge';
 import { Button } from '@ui/button';
+import { MapPin, Phone } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { CopyEmailButton } from './CopyEmailButton';
@@ -27,12 +27,12 @@ export const Contact = async () => {
           <CopyEmailButton email={profile.email} />
 
           <Badge variant="outline">
-            <PhoneIcon className="h-4 w-4" />
+            <Phone className="h-4 w-4" />
             {profile.phone}
           </Badge>
 
           <Badge variant="outline">
-            <MapPinIcon className="h-4 w-4" />
+            <MapPin className="h-4 w-4" />
             {profile.location}
           </Badge>
         </div>
