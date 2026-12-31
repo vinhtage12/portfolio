@@ -8,7 +8,7 @@ Next.js (App Router) + Supabase, run with Docker behind a Cloudflare Tunnel.
 src/components  shared UI
 src/modules     one folder per feature, with its own queries.ts; no index.ts, import the file
 src/app         routes: they load content and assemble modules
-supabase/       schema (migrations) and first-time content (seed)
+supabase/       schema (migrations), first-time content (seed), Edge Functions
 ```
 
 ## First setup
@@ -33,9 +33,29 @@ The new version does not run on the old schema, so keep this order:
 3. Deploy the app.
 4. Delete the screenshots that are no longer used: `experiences/` in the `portfolio` bucket, and their originals in Cloudinary. Purge `/files/experiences/*` in Cloudflare, which keeps files for 7 days.
 
+## JD form
+
+Browser -> Server Action -> Edge Function `submit-inquiry` -> table `recruiter_inquiries`, private bucket `jd-attachments`, email through Resend. The function checks a Turnstile token first. Only it can write, so the VPS holds no secret.
+
+Set it up before deploying a version that has the form:
+
+1. Run `supabase/migrations/20261231150000_recruiter_inquiries.sql`.
+2. Cloudflare > Turnstile: add a widget for the domain. The site key goes to `TURNSTILE_SITE_KEY` in the app's `.env`.
+3. Resend: verify the sending domain (SPF and DKIM records) and create an API key that can only send.
+4. Put the secrets in a git-ignored file, `supabase/functions/.env`, then run `npx supabase secrets set --env-file supabase/functions/.env`:
+   - `TURNSTILE_SECRET_KEY`
+   - `RESEND_API_KEY`
+   - `MAIL_FROM`, for example `Portfolio <no-reply@your-domain.com>`
+5. `npx supabase functions deploy submit-inquiry`
+6. Cloudflare > Security: add a rate limiting rule for `POST` requests to `/en` and `/vi`.
+
+The email goes to `profile.email`, and replying to it writes to the sender. If it fails, the JD is still saved: look for rows with an empty `email_sent_at`. The file link in the email works for 7 days; after that open the file in Supabase Studio. Nothing is deleted automatically.
+
+The rules of the form are in `supabase/functions/submit-inquiry/inquiry.ts`, used by both the browser and the function. After changing them, deploy both. `pnpm test` checks them.
+
 ## Local Supabase
 
-Instead of a cloud project, run one in Docker (database, REST, Storage, Studio; no Auth, Realtime or Edge Functions). Deploys never start it.
+Instead of a cloud project, run one in Docker (database, REST, Storage, Studio, the Edge Function; no Auth or Realtime). Deploys never start it.
 
 1. In `.env.local` set `SUPABASE_URL=http://localhost:54321`, and copy `x-anon-key` to `SUPABASE_PUBLISHABLE_KEY` and `x-service-key` to `SUPABASE_SECRET_KEY` from `supabase/compose.yml`.
 2. `cp .env.local .env` if you have no `.env`: Compose reads that file.
@@ -45,11 +65,13 @@ Instead of a cloud project, run one in Docker (database, REST, Storage, Studio; 
 
 Studio is at http://localhost:54323. `pnpm supabase:down` stops it and keeps the data; add `-v` to erase it.
 
+The local function accepts every Turnstile token, and skips the email unless `.env` has `RESEND_API_KEY` and `MAIL_FROM`.
+
 To run the app container against it too, set `SUPABASE_URL=http://supabase:8000` in `.env`.
 
 ## Deploy
 
-On the VPS, put `SITE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `PORT` and `NPM_TOKEN` in `.env` (no secret key), then:
+On the VPS, put `SITE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `TURNSTILE_SITE_KEY`, `PORT` and `NPM_TOKEN` in `.env` (no secret key), then:
 
 ```bash
 set -a; . ./.env; set +a

@@ -3,7 +3,8 @@
 .vscode
 .next
 node_modules
-supabase
+supabase/*
+!supabase/functions
 scripts
 README.md
 biome.json

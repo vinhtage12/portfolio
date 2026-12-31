@@ -6,6 +6,7 @@
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
@@ -24,6 +25,7 @@
       "@app/*": ["./src/app/*"],
       "@components": ["./src/components"],
       "@components/*": ["./src/components/*"],
+      "@functions/*": ["./supabase/functions/*"],
       "@i18n": ["./src/i18n"],
       "@i18n/*": ["./src/i18n/*"],
       "@lib": ["./src/lib"],
@@ -42,5 +44,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "supabase/functions/*/index.ts"]
 }

@@ -74,14 +74,50 @@
   "contact": {
     "titleOpen": "Lịch của tôi còn một chỗ trống",
     "title": "Liên hệ với tôi",
-    "description": "Gửi JD cho tôi qua email, tôi sẽ trả lời qua chính địa chỉ đó.",
-    "mailSubject": "JD cho Nguyễn Tuấn Vinh",
-    "email": "Email",
-    "phone": "Điện thoại",
-    "location": "Nơi ở",
-    "sendJd": "Gửi JD qua email",
+    "description": "Gửi JD cho tôi qua form này.",
     "copyEmail": "Sao chép email",
-    "emailCopied": "Đã sao chép"
+    "emailCopied": "Đã sao chép",
+    "stepForm": "Bạn điền form, đính kèm JD nếu có",
+    "stepInbox": "JD đến thẳng email của tôi",
+    "stepReply": "Tôi trả lời qua địa chỉ bạn để lại"
+  },
+  "jdForm": {
+    "label": "Gửi JD",
+    "note": "Ô có dấu * là bắt buộc.",
+    "fields": {
+      "senderName": "Họ tên",
+      "companyName": "Công ty",
+      "email": "Email",
+      "roleTitle": "Vị trí tuyển",
+      "workMode": "Hình thức làm việc",
+      "compensation": "Mức lương",
+      "file": "File JD",
+      "message": "Lời nhắn"
+    },
+    "workModes": {
+      "none": "Chưa rõ",
+      "on_site": "Tại văn phòng",
+      "hybrid": "Hybrid",
+      "remote": "Remote"
+    },
+    "filePrompt": "Chọn hoặc kéo file vào đây",
+    "fileHint": "PDF hoặc DOCX, tối đa 5 MB",
+    "removeFile": "Bỏ file",
+    "fix": "Cần sửa trước khi gửi",
+    "required": "Bạn chưa điền ô này",
+    "tooLong": "Nội dung quá dài",
+    "invalidEmail": "Email chưa đúng, ví dụ: ten@congty.com",
+    "invalidOption": "Hãy chọn một mục trong danh sách",
+    "fileType": "File phải là PDF hoặc DOCX",
+    "fileTooLarge": "File lớn hơn 5 MB",
+    "notVerified": "Chưa xác minh được bạn không phải robot. Chờ vài giây rồi gửi lại, hoặc sao chép email bên dưới để gửi trực tiếp.",
+    "failed": "Chưa gửi được JD. Thử lại, hoặc sao chép email bên dưới để gửi trực tiếp.",
+    "privacy": "Thông tin chỉ dùng để trao đổi về công việc này.",
+    "send": "Gửi JD",
+    "sending": "Đang gửi",
+    "sent": "Đã gửi JD",
+    "reply": "Tôi sẽ trả lời qua {email}",
+    "again": "Gửi JD khác"
   },
   "notFound": {
     "title": "Không tìm thấy trang",
