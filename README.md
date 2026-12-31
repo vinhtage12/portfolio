@@ -15,10 +15,23 @@ supabase/       schema (migrations) and first-time content (seed)
 
 1. `cp .env.example .env.local` and fill it in. `pnpm install` needs `NPM_TOKEN` exported.
 2. Create a Supabase project, then run the SQL in `supabase/migrations/` (SQL editor, or `npx supabase link` and `npx supabase db push`).
-3. `pnpm seed` uploads images, icons and the CV and inserts the content. It never overwrites existing data.
+3. `pnpm seed` uploads images, icons and the CV and inserts the content. It never overwrites existing data; `pnpm seed --overwrite` does, see below.
 4. `pnpm dev`
 
 Afterwards edit content in Supabase Studio. Changes show within 5 minutes.
+
+- Icon names in `highlights`, `key_figures` and `system_layers` are the keys of `CONTENT_ICONS` in `src/components/icons/index.tsx`. An unknown name shows a neutral icon.
+- `icon` of a technology is a one-color SVG in Storage; the page paints it with its own color.
+- `profile.is_open_to_work` shows or hides the "open to interviews" line and the open slot on the timeline.
+
+## Upgrading to the redesigned page
+
+The new version does not run on the old schema, so keep this order:
+
+1. Run `supabase/migrations/20261231120000_ui_redesign.sql`. The old version keeps working on it.
+2. `pnpm seed --overwrite` uploads the new images and icons and **replaces the text of every row in `content.json`**, including edits made in Studio. The CV and `github_url` are kept unless their variables are set.
+3. Deploy the app.
+4. Delete the screenshots that are no longer used: `experiences/` in the `portfolio` bucket, and their originals in Cloudinary. Purge `/files/experiences/*` in Cloudflare, which keeps files for 7 days.
 
 ## Local Supabase
 

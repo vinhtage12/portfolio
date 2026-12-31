@@ -1,15 +1,18 @@
 import { cache } from 'react';
 import { createContentClient } from '@lib/query';
 
-import type { Locale } from '@i18n/routing';
+import type { Locale, Localized } from '@i18n/routing';
+
+export interface IKeyFigure {
+  icon: string;
+  value: string;
+  label: Localized;
+}
 
 export interface IProfile {
   name: string;
   role: string;
   tagline: string;
-  aboutTitle: string;
-  aboutBody: string;
-  aboutTags: string[];
   roleIntro: string;
   metaTitle: string;
   metaDescription: string;
@@ -18,11 +21,13 @@ export interface IProfile {
   phone: string;
   location: string;
   linkedinUrl: string;
+  githubUrl: string | null;
+  isOpenToWork: boolean;
+  keyFigures: IKeyFigure[];
   cvPath: string | null;
   avatarPath: string;
   ogImagePath: string;
   iconPath: string;
-  educationBackgroundPath: string | null;
 }
 
 // PostgREST picks the language (`title->>en`) and renames to camelCase,
@@ -33,12 +38,11 @@ export const getProfile = cache(async (locale: Locale): Promise<IProfile> => {
     .from('profile')
     .select<string, IProfile>(
       `name:name->>${locale}, role:role->>${locale}, tagline:tagline->>${locale},
-      aboutTitle:about_title->>${locale}, aboutBody:about_body->>${locale},
-      aboutTags:about_tags->${locale}, roleIntro:role_intro->>${locale},
-      metaTitle:meta_title->>${locale}, metaDescription:meta_description->>${locale},
-      keywords, email, phone, location, linkedinUrl:linkedin_url, cvPath:cv_path,
-      avatarPath:avatar_path, ogImagePath:og_image_path, iconPath:icon_path,
-      educationBackgroundPath:education_background_path`
+      roleIntro:role_intro->>${locale}, metaTitle:meta_title->>${locale},
+      metaDescription:meta_description->>${locale}, keywords, email, phone, location,
+      linkedinUrl:linkedin_url, githubUrl:github_url, isOpenToWork:is_open_to_work,
+      keyFigures:key_figures, cvPath:cv_path, avatarPath:avatar_path,
+      ogImagePath:og_image_path, iconPath:icon_path`
     )
     .single();
   if (error) {

@@ -15,20 +15,21 @@ export const LocaleSwitcher = () => {
   const nextLocale = routing.locales.find(candidate => {
     return candidate !== locale;
   });
+  if (!nextLocale) {
+    return null;
+  }
 
   return (
     <Button
-      variant="outline"
-      size="chip"
-      aria-label={`${locale.toUpperCase()}, ${t('switchLanguage')}`}
+      variant="ghost"
+      className="px-2.5"
+      aria-label={`${nextLocale.toUpperCase()}, ${t('switchLanguage')}`}
       onClick={() => {
-        if (nextLocale) {
-          router.replace(pathname, { locale: nextLocale });
-        }
+        router.replace(pathname, { locale: nextLocale });
       }}
     >
-      <Globe className="h-4 w-4" />
-      {locale.toUpperCase()}
+      <Globe className="size-4" />
+      {nextLocale.toUpperCase()}
     </Button>
   );
 };

@@ -1,66 +1,87 @@
 {
   "nav": {
-    "about": "About",
-    "experience": "Experience",
+    "main": "Main",
+    "projects": "Apollogix",
+    "fin4p": "Fin4P",
     "skills": "Skills",
-    "education": "Education",
     "contact": "Contact",
-    "toggleMenu": "Toggle menu",
-    "toggleTheme": "Toggle theme",
-    "switchLanguage": "Switch language"
-  },
-  "floatingActions": {
-    "openContact": "Open quick contact",
-    "closeContact": "Close quick contact",
-    "email": "Email me",
-    "phone": "Call me",
-    "linkedin": "Connect on LinkedIn",
-    "scrollTop": "Back to top"
+    "sendJd": "Send JD",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "toggleTheme": "Switch theme",
+    "switchLanguage": "chuyển sang tiếng Việt"
   },
   "hero": {
-    "greeting": "Hi, I'm",
-    "ctaPrimary": "Download CV",
-    "ctaSecondary": "Get in touch",
-    "avatarAlt": "Portrait of Nguyen Tuan Vinh",
-    "scrollHint": "Scroll to explore"
+    "sendJd": "Send JD",
+    "downloadCv": "Download CV",
+    "openToWork": "Open to interviews",
+    "avatarAlt": "Portrait of {name}",
+    "keyFigures": "Key figures"
   },
-  "about": {
-    "eyebrow": "About me"
+  "career": {
+    "label": "My timeline",
+    "now": "now",
+    "education": "HCMUT",
+    "projects": "Apollogix",
+    "projectsBar": "{count, plural, one {# logistics product} other {# logistics products}}",
+    "fin4pBar": "Fullstack",
+    "next": "Next job",
+    "nextPeriod": "Open slot",
+    "nextBar": "Send JD"
+  },
+  "project": {
+    "viewDetails": "View details",
+    "close": "Close",
+    "screenshotAlt": "Screen of {title}",
+    "problem": "Problem",
+    "solution": "Solution",
+    "result": "Result"
   },
   "experience": {
-    "eyebrow": "Career",
-    "title": "Experience",
-    "description": "Where I've worked and what I've shipped.",
-    "present": "Present",
-    "screenshotAlt": "Screenshot {index} of {title}",
-    "problemLabel": "Problem",
-    "solutionLabel": "Solution",
-    "resultLabel": "Result"
+    "title": "{count, plural, one {One product} =3 {Three products} other {# products}} at Apollogix",
+    "description": "Since {since}. Screens are real, data is redacted.",
+    "imageNote": "Real screen, data redacted."
+  },
+  "dispatchDemo": {
+    "title": "Pick a truck to see its idle time",
+    "note": "Simulated demo, fake data",
+    "idle": "Idle",
+    "truck1": {
+      "name": "Truck 01",
+      "detail": "Idle for 45 minutes at 13:00, enough for a short trip."
+    },
+    "truck2": {
+      "name": "Truck 02",
+      "detail": "One long trip, fully booked until 16:30."
+    },
+    "truck3": {
+      "name": "Truck 03",
+      "detail": "Idle for 3 hours in the morning, first in line for a new trip."
+    }
+  },
+  "fin4p": {
+    "title": "{name}: I build both frontend and backend",
+    "description": "For an outside client, since {since}.",
+    "inDevelopment": "In development, not launched yet",
+    "imageNote": "Design mockup with sample data.",
+    "system": "Parts of the Fin4P system"
   },
   "skills": {
-    "eyebrow": "Toolbox",
-    "title": "Skills",
-    "description": "A proficiency snapshot across the stack I use to ship maintainable software, rated 1–5 by real-world depth of use.",
-    "proficiencyLabel": "Proficiency"
-  },
-  "education": {
-    "eyebrow": "Background",
-    "title": "Education"
+    "title": "Skills and education"
   },
   "contact": {
-    "eyebrow": "Get in touch",
-    "title": "Let's work together",
-    "description": "I'm open to new opportunities and interesting projects. Feel free to reach out.",
-    "emailLabel": "Email",
-    "phoneLabel": "Phone",
-    "locationLabel": "Location",
-    "copyEmail": "Copy email address",
-    "emailCopied": "Copied to clipboard!",
-    "ctaPrimary": "Say hello"
-  },
-  "footer": {
-    "rights": "All rights reserved.",
-    "builtWith": "Built with Next.js, Tailwind CSS & Radix UI"
+    "titleOpen": "There is one open slot on my timeline",
+    "title": "Get in touch",
+    "description": "Email me your JD and I will reply to the same address.",
+    "mailSubject": "JD for Nguyen Tuan Vinh",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Based in",
+    "sendJd": "Send a JD by email",
+    "copyEmail": "Copy email",
+    "emailCopied": "Copied"
   },
   "notFound": {
     "title": "Page not found",

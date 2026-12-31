@@ -3,59 +3,53 @@
 /* Dark mode follows the `.dark` class on <html>, not only the OS setting. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Palette. Components use the role tokens below, not these. */
-@theme static {
-  --color-brand-100: #caf0f8;
-  --color-brand-200: #ade8f4;
-  --color-brand-300: #90e0ef;
-  --color-brand-400: #48cae4;
-  --color-brand-500: #00b4d8;
-  --color-brand-600: #0096c7;
-  --color-brand-700: #0077b6;
-  --color-brand-800: #023e8a;
-  --color-brand-900: #03045e;
-}
-
-/* Role tokens: light */
+/* Role tokens: light. Beakspoke Mallard palette. */
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
+  --background: #fbf8f1;
+  --foreground: #16241f;
   --card: #ffffff;
-  --card-foreground: var(--foreground);
-  --muted: var(--color-brand-100);
-  --muted-foreground: color-mix(in oklch, var(--foreground) 62%, transparent);
-  --primary: var(--color-brand-700);
+  --muted: #f3ede0;
+  --muted-foreground: #465b53;
+  --primary: #0f5c4d;
   --primary-foreground: #ffffff;
-  --secondary: var(--color-brand-100);
-  --secondary-foreground: var(--color-brand-900);
-  --destructive: #c62828;
-  --destructive-foreground: #ffffff;
-  --border: color-mix(in oklch, var(--foreground) 12%, transparent);
-  --input: color-mix(in oklch, var(--foreground) 18%, transparent);
-  --ring: var(--color-brand-600);
+  --accent: #f5a623;
+  --accent-hover: #f7b33f;
+  --accent-foreground: #16241f;
+  --destructive: #b3261e;
+  --border: #e1dccf;
+  --input: #7a857e;
+  --ring: var(--primary);
+  /* Chapter colors */
+  --mint: #d5ece5;
+  --sun: #fce6b8;
+  --stage: #0f5c4d;
+  --stage-foreground: #fbf8f1;
+  --stage-border: rgb(251 248 241 / 0.28);
+  /* Bars on a stage, the same in both themes */
+  --bar: #d5ece5;
+  --bar-foreground: #16241f;
   color-scheme: light;
 }
 
 /* Role tokens: dark */
 .dark {
-  --background: #05070a;
-  --foreground: #f5fafd;
-  --card: color-mix(in oklch, var(--color-brand-900) 22%, black);
-  --muted: color-mix(in oklch, var(--color-brand-900) 45%, var(--background));
-  --muted-foreground: color-mix(in oklch, var(--foreground) 62%, transparent);
-  --primary: var(--color-brand-400);
-  --primary-foreground: var(--color-brand-900);
-  --secondary: color-mix(
-    in oklch,
-    var(--color-brand-900) 60%,
-    var(--background)
-  );
-  --secondary-foreground: var(--color-brand-100);
-  --destructive: #ff8a80;
-  --destructive-foreground: #05070a;
-  --border: color-mix(in oklch, var(--foreground) 16%, transparent);
-  --input: color-mix(in oklch, var(--foreground) 22%, transparent);
-  --ring: var(--color-brand-400);
+  --background: #0e1714;
+  --foreground: #f3eee2;
+  --card: #16241f;
+  --muted: #09100e;
+  --muted-foreground: #a9b8b0;
+  --primary: #5cc2a5;
+  --primary-foreground: #0e1714;
+  --accent-hover: #f8b84e;
+  --accent-foreground: #0e1714;
+  --destructive: #ffb4ab;
+  --border: #2a3b34;
+  --input: #5f7a70;
+  --mint: #1f3d34;
+  --sun: #352a10;
+  --stage: #20332c;
+  --stage-foreground: #f3eee2;
+  --stage-border: rgb(243 238 226 / 0.22);
   color-scheme: dark;
 }
 
@@ -63,31 +57,217 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-mint: var(--mint);
+  --color-sun: var(--sun);
+  --color-stage: var(--stage);
+  --color-stage-foreground: var(--stage-foreground);
+  --color-stage-border: var(--stage-border);
+  --color-bar: var(--bar);
+  --color-bar-foreground: var(--bar-foreground);
 
-  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --font-sans: var(--font-be-vietnam-pro), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+/* Sizes added here must be listed in lib/cn.ts. */
+@theme {
+  --text-display: clamp(2.125rem, 4.8vw, 3.75rem);
+  --text-display--line-height: 1.15;
+  --text-heading: clamp(1.625rem, 3.2vw, 2.5rem);
+  --text-heading--line-height: 1.25;
+  --text-figure: clamp(4.5rem, 10.4vw, 8rem);
+  --text-figure--line-height: 1;
+  --shadow-raised: 0 24px 56px -12px rgb(14 23 20 / 0.4);
 }
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
     font-family: var(--font-sans);
-    color: var(--color-foreground);
-    background: var(--color-background);
+    color: var(--foreground);
+    background: var(--background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/*
+ * Inverted corners: a corner cut out of a block, holding useful content.
+ * It is painted with the color behind the block (--notch-bg), and two masks
+ * round its inner ends. The block needs `relative overflow-clip`, no border.
+ */
+@layer components {
+  .notch {
+    --notch-r: 1.25rem;
+    position: absolute;
+    z-index: 1;
+    color: var(--foreground);
+    background: var(--notch-bg, var(--background));
+    border: 0 solid transparent;
+  }
+
+  .notch::before,
+  .notch::after {
+    position: absolute;
+    width: var(--notch-r);
+    height: var(--notch-r);
+    content: "";
+    background: radial-gradient(
+      circle at var(--notch-at),
+      transparent calc(var(--notch-r) - 0.5px),
+      var(--notch-bg, var(--background)) var(--notch-r)
+    );
+  }
+
+  @variant sm {
+    .notch {
+      --notch-r: 1.5rem;
+    }
+  }
+
+  /* The 1px overlaps hide hairlines between the notch, its masks and the edge. */
+  .notch-br {
+    --notch-at: 0 0;
+    right: -1px;
+    bottom: -1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-top-left-radius: var(--notch-r);
+  }
+
+  .notch-br::before {
+    right: 0;
+    bottom: calc(100% - 1px);
+  }
+
+  .notch-br::after {
+    right: calc(100% - 1px);
+    bottom: 0;
+  }
+
+  .notch-bl {
+    --notch-at: 100% 0;
+    bottom: -1px;
+    left: -1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-right-radius: var(--notch-r);
+  }
+
+  .notch-bl::before {
+    bottom: calc(100% - 1px);
+    left: 0;
+  }
+
+  .notch-bl::after {
+    bottom: 0;
+    left: calc(100% - 1px);
+  }
+
+  .notch-tr {
+    --notch-at: 0 100%;
+    top: -1px;
+    right: -1px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-left-radius: var(--notch-r);
+  }
+
+  .notch-tr::before {
+    top: calc(100% - 1px);
+    right: 0;
+  }
+
+  .notch-tr::after {
+    top: 0;
+    right: calc(100% - 1px);
+  }
+
+  .notch-tl {
+    --notch-at: 100% 100%;
+    top: -1px;
+    left: -1px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+    border-bottom-right-radius: var(--notch-r);
+  }
+
+  .notch-tl::before {
+    top: calc(100% - 1px);
+    left: 0;
+  }
+
+  .notch-tl::after {
+    top: 0;
+    left: calc(100% - 1px);
+  }
+
+  .career-track {
+    background: repeating-linear-gradient(
+      to right,
+      var(--stage-border) 0 1px,
+      transparent 1px calc(100% / var(--years))
+    );
+  }
+}
+
+/*
+ * The cut corner is square, or the block's own radius would clip what sits in
+ * the notch. Not in a layer, so it wins over the rounded-* utilities.
+ */
+:has(> .notch-br),
+:has(> .career .notch-br) {
+  border-bottom-right-radius: 0;
+}
+:has(> .notch-bl) {
+  border-bottom-left-radius: 0;
+}
+:has(> .notch-tr) {
+  border-top-right-radius: 0;
+}
+:has(> .notch-tl) {
+  border-top-left-radius: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .career-bar {
+    animation: career-in 600ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+}
+
+@keyframes career-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }

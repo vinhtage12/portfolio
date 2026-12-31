@@ -1,12 +1,15 @@
 // First-time import into Supabase. Safe to run again: it never overwrites rows or
 // files that already exist, so edits made in Supabase Studio are kept.
-// Usage: pnpm seed   (reads .env.local; see .env.example)
+// `--overwrite` replaces the text of the rows in content.json, including edits made in
+// Studio. Files are never replaced: upload a changed one under a new name.
+// Usage: pnpm seed [--overwrite]   (reads .env.local; see .env.example)
 import { readFile, readdir } from 'node:fs/promises';
 
 import { createClient } from '@supabase/supabase-js';
 
 const BUCKET = 'portfolio';
 const CV_PATH = 'documents/cv.pdf';
+const isOverwrite = process.argv.includes('--overwrite');
 const TYPES = { jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml' };
 
 const env = name => {
@@ -41,7 +44,7 @@ const download = async url => {
 const insert = async (table, rows) => {
   const { error } = await supabase
     .from(table)
-    .upsert(rows, { ignoreDuplicates: true });
+    .upsert(rows, { ignoreDuplicates: !isOverwrite });
   if (error) {
     throw new Error(`Insert ${table}: ${error.message}`);
   }
@@ -50,9 +53,13 @@ const insert = async (table, rows) => {
 const root = new URL('../supabase/seed/', import.meta.url);
 const content = JSON.parse(await readFile(new URL('content.json', root)));
 
-for (const file of await readdir(new URL('icons/', root))) {
-  const body = await readFile(new URL(`icons/${file}`, root));
-  await upload(`icons/${file}`, body, TYPES.svg);
+// Local folder -> folder in the bucket.
+const FOLDERS = { icons: 'icons', images: 'projects' };
+for (const [folder, target] of Object.entries(FOLDERS)) {
+  for (const file of await readdir(new URL(`${folder}/`, root))) {
+    const body = await readFile(new URL(`${folder}/${file}`, root));
+    await upload(`${target}/${file}`, body, TYPES[file.split('.').pop()]);
+  }
 }
 
 const cloud = `https://res.cloudinary.com/${env('CLOUDINARY_CLOUD_NAME')}/image/upload`;
@@ -85,9 +92,12 @@ await insert('profile', {
   phone: env('CONTACT_PHONE'),
   location: env('CONTACT_LOCATION'),
   linkedin_url: env('LINKEDIN_URL'),
-  cv_path: cvPath
+  // Left out when unknown, so --overwrite does not clear it.
+  ...(process.env.GITHUB_URL && { github_url: process.env.GITHUB_URL }),
+  ...(cvPath && { cv_path: cvPath })
 });
 await insert('experiences', content.experiences);
+await insert('projects', content.projects);
 await insert('skill_categories', content.skill_categories);
 await insert('education', content.education);
 console.log('Seed done.');

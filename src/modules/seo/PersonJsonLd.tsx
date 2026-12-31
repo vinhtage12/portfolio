@@ -25,7 +25,7 @@ export const PersonJsonLd = async () => {
     email: `mailto:${profile.email}`,
     telephone: profile.phone,
     address: profile.location,
-    sameAs: [profile.linkedinUrl],
+    sameAs: [profile.linkedinUrl, profile.githubUrl].filter(Boolean),
     alumniOf: education.map(entry => {
       return { '@type': 'CollegeOrUniversity', name: entry.institution };
     }),
