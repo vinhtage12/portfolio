@@ -119,6 +119,11 @@
     "reply": "Tôi sẽ trả lời qua {email}",
     "again": "Gửi JD khác"
   },
+  "error": {
+    "title": "Đã có lỗi xảy ra",
+    "description": "Không tải được trang. Vui lòng thử lại.",
+    "retry": "Thử lại"
+  },
   "notFound": {
     "title": "Không tìm thấy trang",
     "description": "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển.",
