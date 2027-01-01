@@ -119,6 +119,11 @@
     "reply": "I will reply to {email}",
     "again": "Send another JD"
   },
+  "error": {
+    "title": "Something went wrong",
+    "description": "The page could not be loaded. Please try again.",
+    "retry": "Try again"
+  },
   "notFound": {
     "title": "Page not found",
     "description": "The page you're looking for doesn't exist or has been moved.",

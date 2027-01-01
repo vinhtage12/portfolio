@@ -16,7 +16,8 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
 # No env needed here: content and settings are read at run time.
 FROM deps AS builder
 COPY . .
-RUN pnpm build
+# The base image is Alpine (musl): drop the glibc build of sharp, which is traced too.
+RUN pnpm build && rm -rf .next/standalone/node_modules/.pnpm/@img+sharp*-linux-*
 
 FROM node:24-alpine AS runtime
 WORKDIR /app
