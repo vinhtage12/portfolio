@@ -15,7 +15,8 @@
     "up": "docker compose up -d --build",
     "supabase:up": "docker compose --profile local up -d supabase",
     "supabase:down": "docker compose --profile local down",
-    "down": "docker compose down"
+    "down": "docker compose down",
+    "setup": "node scripts/registry-auth.mjs"
   },
   "dependencies": {
     "@radix-ui/react-primitive": "2.2.6",

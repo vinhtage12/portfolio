@@ -13,7 +13,7 @@ supabase/       schema (migrations), first-time content (seed), Edge Functions
 
 ## First setup
 
-1. `cp .env.example .env.local` and fill it in. `pnpm install` needs `NPM_TOKEN` exported.
+1. `cp .env.example .env.local` and fill it in. Run `node scripts/registry-auth.mjs` once per machine (needs the [GitHub CLI](https://cli.github.com)), then `pnpm install`. See [Private packages](#private-packages).
 2. Create a Supabase project, then run the SQL in `supabase/migrations/` (SQL editor, or `npx supabase link` and `npx supabase db push`).
 3. `pnpm seed` uploads images, icons and the CV and inserts the content. It never overwrites existing data; `pnpm seed --overwrite` does, see below.
 4. `pnpm dev`
@@ -32,6 +32,12 @@ The new version does not run on the old schema, so keep this order:
 2. `pnpm seed --overwrite` uploads the new images and icons and **replaces the text of every row in `content.json`**, including edits made in Studio. The CV and `github_url` are kept unless their variables are set.
 3. Deploy the app.
 4. Delete the screenshots that are no longer used: `experiences/` in the `portfolio` bucket, and their originals in Cloudinary. Purge `/files/experiences/*` in Cloudflare, which keeps files for 7 days.
+
+## Private packages
+
+`@beakspoke/*` comes from GitHub Packages, which needs a token. Nothing to export or copy: `scripts/registry-auth.mjs` adds the `read:packages` scope to your `gh` login and writes a pnpm [token helper](https://pnpm.io/npmrc#urltokenhelper) (`~/.local/bin/gh-npm-token`) to your own `~/.npmrc`, so pnpm asks `gh` for the token on each run.
+
+A Docker build cannot run the helper, so it takes the token as `NPM_TOKEN`: `NPM_TOKEN=$(gh auth token) pnpm up`.
 
 ## JD form
 
