@@ -37,7 +37,7 @@ The new version does not run on the old schema, so keep this order:
 
 `@beakspoke/*` comes from GitHub Packages, which needs a token. Nothing to export or copy: `scripts/registry-auth.mjs` adds the `read:packages` scope to your `gh` login and writes a pnpm [token helper](https://pnpm.io/npmrc#urltokenhelper) (`~/.local/bin/gh-npm-token`) to your own `~/.npmrc`, so pnpm asks `gh` for the token on each run.
 
-A Docker build cannot run the helper, so it takes the token as `NPM_TOKEN`: `NPM_TOKEN=$(gh auth token) pnpm up`.
+A Docker build cannot run the helper, so it takes the token as `NPM_TOKEN`: `pnpm up` does that. In CI the workflows use the job token, or the `PACKAGES_TOKEN` secret (a `read:packages` token) if the package does not grant this repository access.
 
 ## JD form
 
@@ -77,12 +77,16 @@ To run the app container against it too, set `SUPABASE_URL=http://supabase:8000`
 
 ## Deploy
 
-On the VPS, put `SITE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `TURNSTILE_SITE_KEY`, `PORT` and `NPM_TOKEN` in `.env` (no secret key), then:
+A pull request runs `.github/workflows/check.yml` (lint, typecheck, tests, build, and Snyk when `SNYK_TOKEN` is set). A merge into `main` builds the image and pushes `ghcr.io/vinhtage12/portfolio`, tagged `latest` and with the commit SHA.
+
+The server only pulls. Copy `compose.prod.yml` to it, put `SITE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `TURNSTILE_SITE_KEY` and `PORT` in `.env` next to it (no secret key, no GitHub token), then:
 
 ```bash
-set -a; . ./.env; set +a
-docker compose up -d --build
+docker compose -f compose.prod.yml pull
+docker compose -f compose.prod.yml up -d
 ```
+
+To go back, set `IMAGE_TAG=<commit SHA>` in `.env` and run `up -d` again. If the package is private, run `docker login ghcr.io` once with a `read:packages` token.
 
 In the `cloudflared` config on the host, route the hostname to `http://127.0.0.1:${PORT}`.
 

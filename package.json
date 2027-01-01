@@ -12,7 +12,7 @@
     "test": "node --experimental-transform-types --test \"supabase/functions/**/*.test.ts\"",
     "typecheck": "next typegen && tsc --noEmit",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
-    "up": "docker compose up -d --build",
+    "up": "node scripts/up.mjs",
     "supabase:up": "docker compose --profile local up -d supabase",
     "supabase:down": "docker compose --profile local down",
     "down": "docker compose down",
