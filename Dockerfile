@@ -9,7 +9,9 @@ FROM base AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     --mount=type=secret,id=npm_token,env=NPM_TOKEN,required=true \
-    pnpm install --frozen-lockfile --store-dir /pnpm/store
+    printf '//npm.pkg.github.com/:_authToken=%s\n' "$NPM_TOKEN" > /root/.npmrc && \
+    pnpm install --frozen-lockfile --store-dir /pnpm/store; \
+    status=$?; rm -f /root/.npmrc; exit $status
 
 # No env needed here: content and settings are read at run time.
 FROM deps AS builder
