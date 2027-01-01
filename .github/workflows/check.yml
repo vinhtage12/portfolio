@@ -1,0 +1,44 @@
+name: check
+
+on:
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SNYK: ${{ secrets.SNYK_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install
+        env:
+          # PACKAGES_TOKEN is only needed when the job token may not read @beakspoke/*.
+          NPM_TOKEN: ${{ secrets.PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          printf '//npm.pkg.github.com/:_authToken=%s\n' "$NPM_TOKEN" > "$HOME/.npmrc"
+          pnpm install --frozen-lockfile
+          rm "$HOME/.npmrc"
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - uses: snyk/actions/setup@v1.0.0
+        if: env.HAS_SNYK == 'true'
+      - run: snyk test --severity-threshold=high
+        if: env.HAS_SNYK == 'true'
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
